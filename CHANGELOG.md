@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Creative & Engineering Expansion (unreleased)
+
+- Added twelve [workflows](docs/SKILLS.md) and optional guides for modeling, visual reviews and effect pools.
+- Separated animation from effect design and economy tuning from purchase fulfillment.
+- Introduced a versioned manifest, selective installation, rollback and reference checks.
+- Added synthetic combat and art tasks. The audit plugin is unchanged.
+
 ## 0.2.0 — Open Source Genesis
 
 - Added 15 Roblox workflows for Codex and Claude Code with deterministic mirror checks.

@@ -1,5 +1,7 @@
 # Paired checkpoint benchmark
 
+For combat validation and visual production planning, use the [additional tasks and rubrics](tasks.md).
+
 This is an unrun protocol. Use synthetic data only.
 
 1. Pin a release SHA, Lune version, client build, model revision, reasoning settings, seed where supported and OS. Use fresh isolated profiles without global instructions, memory, MCP, network tools or unrelated skills. Allow local file edits and Lune only. Set the same five-minute wall limit and record any provider limits.

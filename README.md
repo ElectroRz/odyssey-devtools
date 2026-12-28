@@ -2,26 +2,17 @@
 
 **Roblox development skills for Codex and Claude Code, alongside a read-only Studio audit plugin.**
 
-Odyssey DevTools v0.2.0 pairs task-specific workflows with a standalone Studio tool. Use either component independently. The original v0.1.0 plugin is unchanged. Live Studio verification remains [open](docs/STUDIO_TEST.md).
+The **v0.3.0 candidate** includes [27 specialized skills](docs/SKILLS.md) for art production, engineering and game operations. Use the library independently of the unchanged v0.1.0 plugin. Live Studio verification remains [open](docs/STUDIO_TEST.md).
 
 ## Install the skills
 
-From PowerShell 7, point the installer at an existing game repository.
+From PowerShell 7 in this checkout, preview installation into an existing game repository. Remove `-WhatIf` to apply.
 
 ```powershell
-git clone --branch v0.2.0 https://github.com/ElectroRz/odyssey-devtools.git
-cd odyssey-devtools
-./scripts/install.ps1 -Project "C:\Projects\MyGame"
+./scripts/install.ps1 -Project "C:\Projects\MyGame" -WhatIf
 ```
 
 See the [installation guide](docs/INSTALL.md) for global setup, conflicts and updates. Try asking your agent to use roblox-testing to add a regression case for a repeated checkpoint. Start with the [working example](examples/).
-
-| Task | [Skills](.agents/skills/) |
-| --- | --- |
-| Design code and protect state | roblox-architect, roblox-luau, roblox-security, roblox-data |
-| Work with Studio and source files | roblox-studio-mcp, roblox-rojo, roblox-performance |
-| Build the player experience | roblox-ui-ux, roblox-world-builder, roblox-animation, roblox-game-design |
-| Operate and ship | roblox-economy, roblox-liveops, roblox-testing, roblox-release |
 
 The [benchmark protocol](benchmarks/) describes how to compare agents with and without skills. No performance gains are claimed.
 
@@ -70,8 +61,10 @@ Check the skill library and installer with Python 3.10+ and PowerShell 7.3+. The
 
 ```sh
 python scripts/skills.py
+python tests/test_skills.py
 pwsh -NoProfile -File tests/install.ps1
 lune run examples/spec.luau
+lune run examples/combat.luau
 ```
 
 The audit core and mocked Studio adapter use the shared Lua/Luau language subset. Run with a standard Lua 5.3 or 5.4 interpreter:
