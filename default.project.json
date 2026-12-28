@@ -1,0 +1,9 @@
+{
+  "name": "OdysseyDevTools",
+  "tree": {
+    "$className": "Model",
+    "Main": {"$path": "src/Main.server.lua"},
+    "AuditCore": {"$path": "src/AuditCore.lua"},
+    "StudioAdapter": {"$path": "src/StudioAdapter.lua"}
+  }
+}

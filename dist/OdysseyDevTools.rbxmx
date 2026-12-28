@@ -1,0 +1,376 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><External>null</External><External>nil</External><Item class="Model" referent="RBX0"><Properties><string name="Name">OdysseyDevTools</string></Properties><Item class="Script" referent="RBX1"><Properties><string name="Name">Main</string><ProtectedString name="Source">-- Odyssey DevTools - local Roblox Studio plugin
+if not plugin then return end
+local Core = require(script.Parent.AuditCore)
+local Adapter = require(script.Parent.StudioAdapter)
+local Selection = game:GetService("Selection")
+local workspaceService = game:GetService("Workspace")
+
+local toolbar = plugin:CreateToolbar("Odyssey DevTools")
+local toggle = toolbar:CreateButton("OdysseyDevTools.Toggle", "Open the read-only project audit", "", "DevTools")
+toggle.ClickableWhenViewportHidden = true
+local info = DockWidgetPluginGuiInfo.new(Enum.InitialDockState.Right, false, false, 520, 650, 320, 350)
+local widget = plugin:CreateDockWidgetPluginGuiAsync("OdysseyDevTools.Audit.v1", info)
+widget.Title = "Odyssey DevTools"
+local colors = {
+    bg = Color3.fromRGB(18, 22, 31), panel = Color3.fromRGB(26, 32, 45),
+    text = Color3.fromRGB(231, 237, 248), muted = Color3.fromRGB(164, 177, 199),
+    accent = Color3.fromRGB(68, 114, 235), secondary = Color3.fromRGB(43, 54, 74),
+}
+
+local function make(className, properties, parent)
+    local instance = Instance.new(className)
+    for key, value in pairs(properties) do instance[key] = value end
+    instance.Parent = parent
+    return instance
+end
+local root = make("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.bg, BorderSizePixel = 0}, widget)
+make("TextLabel", {
+    Position = UDim2.fromOffset(14, 12), Size = UDim2.new(1, -28, 0, 28),
+    BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 20,
+    TextColor3 = colors.text, TextXAlignment = Enum.TextXAlignment.Left, Text = "Project audit",
+}, root)
+make("TextLabel", {
+    Position = UDim2.fromOffset(14, 43), Size = UDim2.new(1, -28, 0, 20),
+    BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12,
+    TextColor3 = colors.muted, TextXAlignment = Enum.TextXAlignment.Left,
+    Text = "Read-only inspection  •  v" .. Core.VERSION,
+}, root)
+local function button(label, x, width, color)
+    local b = make("TextButton", {
+        Position = UDim2.new(x, 14 - 28 * x, 0, 75), Size = UDim2.new(width, -6 - 28 * width, 0, 35),
+        BackgroundColor3 = color, BorderSizePixel = 0, TextColor3 = colors.text,
+        Font = Enum.Font.GothamSemibold, TextSize = 12, Text = label,
+    }, root)
+    make("UICorner", {CornerRadius = UDim.new(0, 6)}, b)
+    return b
+end
+local allButton = button("Scan project", 0, 0.36, colors.accent)
+local selectionButton = button("Scan selection", 0.36, 0.37, colors.secondary)
+local printButton = button("Print", 0.73, 0.27, colors.secondary)
+local status = make("TextLabel", {
+    Position = UDim2.fromOffset(14, 119), Size = UDim2.new(1, -28, 0, 24),
+    BackgroundTransparency = 1, Text = "Choose a scope to begin.",
+    TextColor3 = colors.muted, Font = Enum.Font.Gotham, TextSize = 12,
+    TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+}, root)
+local scroll = make("ScrollingFrame", {
+    Position = UDim2.fromOffset(14, 150), Size = UDim2.new(1, -28, 1, -164),
+    BackgroundColor3 = colors.panel, BorderSizePixel = 0,
+    CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+    ScrollBarThickness = 6, ScrollingDirection = Enum.ScrollingDirection.Y,
+}, root)
+make("UICorner", {CornerRadius = UDim.new(0, 6)}, scroll)
+local report = make("TextBox", {
+    Position = UDim2.fromOffset(9, 9), Size = UDim2.new(1, -22, 0, 20),
+    AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true, MultiLine = true,
+    ClearTextOnFocus = false, TextEditable = false, BackgroundTransparency = 1,
+    TextColor3 = colors.text, TextSize = 13, Font = Enum.Font.Code,
+    TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+    Text = "No audit yet. Scan the project or selected instances. Findings are review hints.",
+}, scroll)
+local projectServices = {"Workspace", "ReplicatedStorage", "ReplicatedFirst", "ServerScriptService",
+    "ServerStorage", "StarterGui", "StarterPack", "StarterPlayer", "Lighting", "SoundService"}
+local busy, lastReport, unloading = false, nil, false
+
+local function runScan(isSelection)
+    if busy or unloading then return end
+    local roots, scope = {}, "Project authoring services"
+    if isSelection then
+        roots = Adapter.pruneRoots(Selection:Get())
+        scope = "Selection (" .. #roots .. " root(s))"
+        if #roots == 0 then status.Text = "Select an instance in Explorer first."; return end
+    else
+        for _, service in ipairs(projectServices) do
+            roots[#roots + 1] = game:GetService(service)
+        end
+    end
+    busy = true
+    lastReport = nil
+    status.Text = "Scanning..."
+    report.Text = "Scanning the selected scope..."
+    local start = os.clock()
+    task.spawn(function()
+        local ok, message, summary = pcall(function()
+            local audit = Core.new()
+            local truncated = Adapter.scan(roots, audit, workspaceService, {
+                maxInstances = 75000,
+                onProgress = function(count)
+                    if unloading then error("Plugin unloaded") end
+                    status.Text = ("Scanning %d instances..."):format(count)
+                    task.wait()
+                end,
+            })
+            audit:finish()
+            return Core.format(audit, {scope = scope, truncated = truncated}),
+                ("%s • %d instances • %.2fs"):format(truncated and "Partial scan" or "Scan complete", audit.counts.instances, os.clock() - start)
+        end)
+        busy = false
+        if unloading then return end
+        if ok then
+            lastReport = message
+            report.Text = message
+            status.Text = summary
+            scroll.CanvasPosition = Vector2.zero
+        else
+            report.Text = "Audit failed. " .. tostring(message)
+            status.Text = "Scan failed"
+        end
+    end)
+end
+
+local connections = {}
+connections[#connections + 1] = toggle.Click:Connect(function() widget.Enabled = not widget.Enabled end)
+connections[#connections + 1] = widget:GetPropertyChangedSignal("Enabled"):Connect(function() toggle:SetActive(widget.Enabled) end)
+connections[#connections + 1] = allButton.Activated:Connect(function() runScan(false) end)
+connections[#connections + 1] = selectionButton.Activated:Connect(function() runScan(true) end)
+connections[#connections + 1] = printButton.Activated:Connect(function()
+    if lastReport and not busy then
+        print(lastReport)
+        status.Text = "Report printed to Studio Output."
+    elseif not busy then
+        status.Text = "Run a scan before printing."
+    end
+end)
+toggle:SetActive(widget.Enabled)
+plugin.Unloading:Connect(function()
+    unloading = true
+    for _, connection in ipairs(connections) do connection:Disconnect() end
+    widget:Destroy()
+end)
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX2"><Properties><string name="Name">AuditCore</string><ProtectedString name="Source">-- Odyssey DevTools | engine-independent audit logic (MIT)
+local AuditCore = {}
+AuditCore.VERSION = "0.1.0"
+
+local function addCount(counts, key)
+    counts[key] = (counts[key] or 0) + 1
+end
+
+local function sortedKeys(map)
+    local keys = {}
+    for key in pairs(map) do keys[#keys + 1] = key end
+    table.sort(keys)
+    return keys
+end
+
+local function limit(value, fallback)
+    if type(value) ~= "number" or value ~= value or value == math.huge or value &lt; 0 then
+        return fallback
+    end
+    return math.floor(value)
+end
+
+function AuditCore.new(options)
+    options = options or {}
+    local state = {
+        counts = {instances = 0, scripts = 0, disabledScripts = 0, parts = 0,
+            unanchoredParts = 0, emitters = 0, assetObjects = 0, uniqueAssets = 0,
+            duplicateNameGroups = 0},
+        classes = {}, assets = {}, parents = {}, issues = {}, issueCounts = {},
+        maxIssues = limit(options.maxIssues, 150),
+        emitterRate = limit(options.emitterRate, 100),
+        complete = false,
+    }
+
+    local function issue(code, severity, path, message)
+        addCount(state.issueCounts, code)
+        if #state.issues &lt; state.maxIssues then
+            state.issues[#state.issues + 1] = {
+                code = code, severity = severity, path = path, message = message,
+            }
+        end
+    end
+
+    function state:observe(record)
+        assert(not self.complete, "Audit already finished")
+        local c = self.counts
+        c.instances = c.instances + 1
+        addCount(self.classes, record.className or "Unknown")
+        local path = record.path or record.name or "(unknown)"
+        if record.isScript then
+            c.scripts = c.scripts + 1
+            if record.disabled then
+                c.disabledScripts = c.disabledScripts + 1
+                issue("DISABLED_SCRIPT", "INFO", path, "Script is disabled; verify this is intentional.")
+            end
+        end
+        if record.isPart then
+            c.parts = c.parts + 1
+            if record.inWorkspace and record.anchored == false then
+                c.unanchoredParts = c.unanchoredParts + 1
+                issue("UNANCHORED_PART", "REVIEW", path, "Unanchored Workspace part; review if it should be static.")
+            end
+        end
+        if record.isEmitter then
+            c.emitters = c.emitters + 1
+            if record.emitterEnabled and type(record.rate) == "number" and record.rate &gt; self.emitterRate then
+                issue("HIGH_EMITTER_RATE", "REVIEW", path, ("Enabled emitter rate %.1f/s exceeds the configured review threshold of %d/s."):format(record.rate, self.emitterRate))
+            end
+        end
+        if record.isAssetObject then
+            c.assetObjects = c.assetObjects + 1
+        end
+        for _, id in ipairs(record.assets or {}) do
+            if type(id) == "string" and id ~= "" and not self.assets[id] then
+                self.assets[id] = true
+                c.uniqueAssets = c.uniqueAssets + 1
+            end
+        end
+        if record.parentKey ~= nil and type(record.name) == "string" then
+            local siblings = self.parents[record.parentKey]
+            if not siblings then
+                siblings = {}
+                self.parents[record.parentKey] = siblings
+            end
+            local first = siblings[record.name]
+            if not first then
+                siblings[record.name] = {count = 1, path = path}
+            else
+                first.count = first.count + 1
+                if first.count == 2 then
+                    c.duplicateNameGroups = c.duplicateNameGroups + 1
+                    issue("DUPLICATE_SIBLING_NAME", "REVIEW", first.path,
+                        "At least two siblings share this name; name-based lookups may be ambiguous.")
+                end
+            end
+        end
+    end
+
+    function state:finish()
+        self.complete = true
+        return self
+    end
+    return state
+end
+
+function AuditCore.format(result, meta)
+    meta = meta or {}
+    local c = result.counts
+    local lines = {
+        "ODYSSEY DEVTOOLS | PROJECT AUDIT v" .. AuditCore.VERSION,
+        ("Scope: %s"):format(meta.scope or "Unknown"),
+        ("Coverage: %s"):format(meta.truncated and "PARTIAL (scan limit reached)" or "Selected roots scanned"),
+        ("Instances: %d | Scripts: %d (%d disabled)"):format(c.instances, c.scripts, c.disabledScripts),
+        ("BaseParts: %d | Unanchored in Workspace: %d"):format(c.parts, c.unanchoredParts),
+        ("ParticleEmitters: %d | Asset-bearing objects: %d"):format(c.emitters, c.assetObjects),
+        ("Unique nonempty asset strings: %d | Duplicate-name sibling groups: %d"):format(c.uniqueAssets, c.duplicateNameGroups),
+        "",
+        "FINDINGS BY RULE",
+    }
+    local total = 0
+    for _, code in ipairs(sortedKeys(result.issueCounts)) do
+        local count = result.issueCounts[code]
+        total = total + count
+        lines[#lines + 1] = ("  %s: %d"):format(code, count)
+    end
+    if total == 0 then lines[#lines + 1] = "  No findings under the current rules." end
+    lines[#lines + 1] = ""
+    lines[#lines + 1] = ("FINDING DETAILS (%d shown / %d detected)"):format(#result.issues, total)
+    for _, item in ipairs(result.issues) do
+        lines[#lines + 1] = ("[%s] %s | %s"):format(item.severity, item.code, item.path)
+        lines[#lines + 1] = "  " .. item.message
+    end
+    lines[#lines + 1] = ""
+    lines[#lines + 1] = "INSTANCE CLASSES"
+    for _, class in ipairs(sortedKeys(result.classes)) do
+        lines[#lines + 1] = ("  %s: %d"):format(class, result.classes[class])
+    end
+    lines[#lines + 1] = ""
+    lines[#lines + 1] = "Review hints, not guaranteed bugs or measured performance. No game data was changed."
+    return table.concat(lines, "\n")
+end
+
+return AuditCore
+</ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">StudioAdapter</string><ProtectedString name="Source">-- Roblox Studio instance adapter. Only reads instance properties.
+local Adapter = {}
+
+local assetProperties = {
+    MeshPart = {"MeshId", "TextureID"},
+    SpecialMesh = {"MeshId", "TextureId"},
+    Decal = {"Texture"}, Texture = {"Texture"},
+    Sound = {"SoundId"}, Animation = {"AnimationId"},
+    ImageLabel = {"Image"}, ImageButton = {"Image"},
+    ParticleEmitter = {"Texture"}, Beam = {"Texture"}, Trail = {"Texture"},
+    SurfaceAppearance = {"ColorMap", "MetalnessMap", "NormalMap", "RoughnessMap"},
+    VideoFrame = {"Video"},
+}
+
+function Adapter.record(instance, workspace)
+    local class = instance.ClassName
+    local record = {
+        className = class, name = instance.Name, path = instance:GetFullName(),
+        parentKey = instance.Parent, isScript = instance:IsA("LuaSourceContainer"),
+        isPart = instance:IsA("BasePart"), isEmitter = instance:IsA("ParticleEmitter"),
+        assets = {},
+    }
+    if instance:IsA("BaseScript") then record.disabled = instance.Disabled end
+    if record.isPart then
+        record.anchored = instance.Anchored
+        record.inWorkspace = instance:IsDescendantOf(workspace)
+    end
+    if record.isEmitter then
+        record.emitterEnabled = instance.Enabled
+        record.rate = instance.Rate
+    end
+    local props = assetProperties[class]
+    if props then
+        record.isAssetObject = true
+        for _, property in ipairs(props) do
+            local ok, value = pcall(function() return instance[property] end)
+            if ok and type(value) == "string" and value ~= "" then
+                record.assets[#record.assets + 1] = value
+            end
+        end
+    end
+    return record
+end
+
+function Adapter.pruneRoots(selection)
+    local chosen, roots, seen = {}, {}, {}
+    for _, instance in ipairs(selection) do chosen[instance] = true end
+    for _, instance in ipairs(selection) do
+        local parent, covered = instance.Parent, false
+        while parent do
+            if chosen[parent] then covered = true; break end
+            parent = parent.Parent
+        end
+        if not covered and not seen[instance] then
+            seen[instance] = true
+            roots[#roots + 1] = instance
+        end
+    end
+    return roots
+end
+
+-- Bounded depth-first scan. A root represents a selected scope.
+-- The stack stores sibling arrays so no GetDescendants() allocation is needed.
+function Adapter.scan(roots, core, workspace, opts)
+    opts = opts or {}
+    local maxInstances = opts.maxInstances or 75000
+    local yieldEvery = opts.yieldEvery or 400
+    local stack = {{items = roots, index = 1}}
+    local processed = 0
+    while #stack &gt; 0 do
+        local frame = stack[#stack]
+        local item = frame.items[frame.index]
+        if not item then
+            stack[#stack] = nil
+        else
+            if processed &gt;= maxInstances then return true end
+            frame.index = frame.index + 1
+            core:observe(Adapter.record(item, workspace))
+            processed = processed + 1
+            local children = item:GetChildren()
+            if #children &gt; 0 then
+                stack[#stack + 1] = {items = children, index = 1}
+            end
+            if opts.onProgress and processed % yieldEvery == 0 then
+                opts.onProgress(processed)
+            end
+        end
+    end
+    return false
+end
+
+return Adapter
+</ProtectedString></Properties></Item></Item></roblox>

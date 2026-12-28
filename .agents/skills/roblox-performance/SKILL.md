@@ -1,0 +1,22 @@
+---
+name: roblox-performance
+description: "Profile Roblox frame drops, memory growth, physics cost or replication spikes under a repeatable workload."
+---
+
+# Performance
+
+## Procedure
+
+1. Record device, quality, player count and a timed route. Warm up and capture frame times in MicroProfiler, memory by category and network traffic in Developer Console.
+2. Bracket suspect Luau work with debug.profilebegin and debug.profileend. Compare idle and active traces. Inspect active assemblies for physics spikes and remote cadence for traffic spikes.
+3. Change one variable per run. Disconnect retained signals, anchor static scenery, batch redundant updates or cull distant cosmetic effects according to the observed bottleneck.
+
+## Pitfalls
+
+Avoid optimizing from instance counts alone. Do not move authoritative physics to clients solely to improve a timing or compare different graphics settings.
+
+## Acceptance
+
+Repeat the route three times per build. Report median and p95 frame time in ms, traffic and memory after repeated spawn and cleanup cycles. Compare to the agreed budget and check gameplay parity.
+
+[Official reference](https://create.roblox.com/docs/performance-optimization/microprofiler)

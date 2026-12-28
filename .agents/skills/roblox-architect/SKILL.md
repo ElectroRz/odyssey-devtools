@@ -1,0 +1,22 @@
+---
+name: roblox-architect
+description: "Design Roblox module boundaries when adding a cross-service feature, splitting a monolith or resolving cyclic requires."
+---
+
+# Architect
+
+## Procedure
+
+1. Trace a single action from input to state mutation to rendering. List each module, execution side, dependencies and owner of mutable state.
+2. Put rules and private state in ServerScriptService, transport types in ReplicatedStorage and input controllers in StarterPlayerScripts. For a shop, route intent through a server purchase service and return a snapshot to the view.
+3. Construct services in a bootstrap module. Inject dependencies before starting listeners. Give each player session a teardown path that disconnects listeners and removes indexed state.
+
+## Pitfalls
+
+Avoid yielding or starting loops during require. Break a cycle by extracting a pure contract or passing a callback. Never depend on shared mutable module state crossing the network.
+
+## Acceptance
+
+Draw the resulting acyclic dependency graph. Start two clients, respawn one and verify one handler per action, isolated balances and no remaining session after leave.
+
+[Official reference](https://create.roblox.com/docs/projects/data-model)

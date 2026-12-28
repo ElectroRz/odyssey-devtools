@@ -1,0 +1,22 @@
+name: Odyssey checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skills and mirrors
+        run: python3 scripts/skills.py
+      - name: Test isolated installs
+        shell: pwsh
+        run: ./tests/install.ps1
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Run audit tests
+        run: lua5.4 tests/test_audit.lua
+      - name: Check committed plugin matches source
+        run: python3 tests/test_build.py

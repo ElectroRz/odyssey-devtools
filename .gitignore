@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.rbxl
+*.rbxlx
+.env*
+*.pem
+*.key
+*.rbxl.lock
+benchmarks/runs/

@@ -1,0 +1,22 @@
+---
+name: roblox-ui-ux
+description: "Use when implementing Roblox menus, HUDs, touch layouts, gamepad navigation or accessible feedback."
+---
+
+# UI UX
+
+## Procedure
+
+1. List primary actions and sketch loading, empty, ready, pending and error states. Define what keeps focus when a modal opens and where focus returns on close.
+2. Respect ScreenGui safe insets. Combine AnchorPoint and scale for placement with layout constraints and padding. Use AutomaticSize for expanding labels and a scrolling container for overflow.
+3. Bind buttons through Activated, set explicit selection neighbors where needed and pair color with icons or text. Disable duplicate submissions while pending and expose retry after failure.
+
+## Pitfalls
+
+Avoid mouse-only hover instructions, hard-coded desktop offsets and unbounded TextScaled. Do not show a successful purchase before server confirmation.
+
+## Acceptance
+
+Use Device Emulator at narrow portrait, landscape and desktop sizes with long labels. Reach every action by controller, dismiss the modal and check restored focus, visible errors and no clipped controls.
+
+[Official reference](https://create.roblox.com/docs/ui/size-modifiers)
