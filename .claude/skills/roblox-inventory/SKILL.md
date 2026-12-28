@@ -7,6 +7,8 @@ description: "Use for server-owned pet, equipment, accessory or character collec
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Separate template ID from immutable instance ID. Store owned records by instance ID, equipped slots as references and discovery Index separately. Define whether discovery precedes Auto Delete. Apply deletion rules only to eligible new drops and preview their scope.
 2. For Equip Best sort eligible items by server-computed score and stable ID, then fill compatible slots within caps. Preserve pinned slots. For bulk deletion deduplicate requested IDs and recheck ownership, locks, favorites and equipped state against the latest revision. Reject stale previews.
 3. Build a candidate profile for each operation. For crafting or transformation require distinct valid inputs, capacity and a known recipe. Consume inputs, allocate stable output IDs, update Index and record operation result in one versioned profile commit. On retry return the recorded result for the same request.

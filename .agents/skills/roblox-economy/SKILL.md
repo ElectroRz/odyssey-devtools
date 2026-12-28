@@ -7,6 +7,8 @@ description: "Use for Roblox reward tuning, currency sinks, shop prices and prog
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Build a ledger by cohort with starting balance, rewards per minute, spend frequency and target unlock time. Estimate time as remaining price divided by positive net income and flag unreachable targets.
 2. Simulate slow, typical and fast routes including loss streaks. Adjust one rate and compare time to first purchase, steady-state balance and free progression.
 3. Resolve offers and prices on the server. For soft currency recheck the balance and offer revision inside the same serialized update that debits and grants. For paid rewards include only confirmed grants in the ledger.

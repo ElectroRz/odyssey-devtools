@@ -7,6 +7,8 @@ description: "Use for Luau type errors, API contracts, table transformations and
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Read the module and its callers. Record nil behavior, mutation, yields and return arity before enabling --!strict on the touched module.
 2. Export record types for public data. Take unknown at raw boundaries, narrow with type or typeof and reconstruct validated fields. Model failure with a tagged union such as {ok: true, value: number} | {ok: false, reason: string}.
 3. Separate pure transforms from Instance access. For nested state, copy each changed branch explicitly and iterate sparse dictionaries by key.

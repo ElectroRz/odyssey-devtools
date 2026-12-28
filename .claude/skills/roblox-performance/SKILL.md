@@ -7,9 +7,13 @@ description: "Profile Roblox frame drops, memory growth, physics cost or replica
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Record device, quality, player count and a timed route. Warm up and capture frame times in MicroProfiler, memory by category and network traffic in Developer Console.
 2. Bracket suspect Luau work with debug.profilebegin and debug.profileend. Compare idle and active traces. Inspect active assemblies for physics spikes and remote cadence for traffic spikes.
 3. Change one variable per run. Disconnect retained signals, anchor static scenery, batch redundant updates or cull distant cosmetic effects according to the observed bottleneck.
+
+Tag every trace with build, device, graphics setting, route, load and capture interval. Keep warm-up and profiler overhead consistent. Flag thermal throttling, background work or missing samples and repeat affected runs before attributing a change to code. Report spread and exclusions.
 
 ## Pitfalls
 

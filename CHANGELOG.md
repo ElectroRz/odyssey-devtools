@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.3.0 — Creative & Engineering Expansion (unreleased)
+## 0.3.1 — Compatibility & Reliability (release candidate)
+
+- Support Windows PowerShell 5.1 alongside PowerShell 7. Check project ancestors and selected paths during preview and installation.
+- Distinguish Windows Cloud Files markers from redirects. Real OneDrive synchronization remains unverified.
+- Ignore only LF versus CRLF differences when comparing installed text. Recheck the source digest before writing.
+- Apply project instructions in all 27 workflows. Expand UI, persistence, VFX, profiling, testing, device coverage and Studio MCP guidance.
+
+## 0.3.0 — Creative & Engineering Expansion
 
 - Added twelve [workflows](docs/SKILLS.md) and optional guides for modeling, visual reviews and effect pools.
 - Separated animation from effect design and economy tuning from purchase fulfillment.

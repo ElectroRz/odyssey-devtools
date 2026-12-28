@@ -7,6 +7,8 @@ description: "Use for Roblox map blockouts, lighting passes, environmental organ
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Measure avatar clearance, jump reach and time from spawn to the first landmark. Block out routes with simple anchored shapes and label spawn, checkpoint and return paths.
 2. Group models by zone with intentional pivots. Separate collision proxies from decoration. Disable unnecessary collisions while preserving required raycast and touch behavior.
 3. Establish a Lighting and Atmosphere baseline, then add local lights at decision points. Test silhouettes in low graphics settings and revisit zones with streaming enabled.

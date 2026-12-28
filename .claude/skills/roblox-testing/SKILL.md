@@ -7,9 +7,13 @@ description: "Use to design Roblox regression coverage, run Lune tests or coordi
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Capture the smallest failing input and expected observable result. Identify the runtime from project scripts. Keep pure rules separate from services, clocks and random generators.
 2. Inject fake clocks and storage. For Lune require relative modules and run lune run tests/spec.luau using the actual entry point. For standard Lua preserve the existing runner. Check both returned values and side effects.
 3. In Studio start a server and two clients for replication cases. Drive one client, observe the other, compare server state, then repeat after respawn and disconnect.
+
+Check undeclared identifiers and missing imports with the project analyzer. Load each changed entry point from a clean runtime with the documented path mappings. Verify that mocks do not accidentally supply missing globals. Record unavailable engine dependencies separately from passing unit tests.
 
 ## Pitfalls
 

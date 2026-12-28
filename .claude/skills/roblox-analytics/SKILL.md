@@ -7,6 +7,8 @@ description: "Use for Roblox event instrumentation, onboarding funnels, progress
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Define a question and event contract before logging. For example track tutorial start, first successful craft and first equip per onboarding attempt. Document trigger, ordered step, denominator, schema version and deduplication scope. Emit confirmed progression and currency sources or sinks from the server.
 2. Use AnalyticsService funnel, economy or custom events according to purpose. Keep dimensions bounded, such as platform class and level band. Aggregate frame-time samples over a fixed interval. Exclude free text, personal identifiers and raw traces. Keep synthetic fixtures out of production telemetry.
 3. Compute conversion from eligible unique starters, day-one return from a fully observed acquisition cohort and progression time from consistent timestamps. Compare source minus sink totals to balance deltas. For an experiment pin assignment per unit, predefine primary metric, guardrails and stopping criteria and check exposure balance.
