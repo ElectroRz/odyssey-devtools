@@ -7,6 +7,8 @@ description: "Use for Rojo project mappings, missing instances, source synchroni
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Find the active project JSON and trace each affected $path relative to that file. Record Studio-owned siblings and save a copy of unsynchronized work.
 2. Map .server.lua to Script, .client.lua to LocalScript and plain .lua to ModuleScript. Check init files that turn a directory into a script. Resolve duplicate names before connecting.
 3. Build to a temporary .rbxlx for a place or .rbxmx for a model with rojo build project.project.json -o preview.rbxmx adjusted to the real project. Run rojo serve with the same project and inspect pending changes in a disposable copy.

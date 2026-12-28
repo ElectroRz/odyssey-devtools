@@ -7,6 +7,8 @@ description: "Review Roblox remotes, interaction prompts and server-side grants 
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Inventory each entry point and its allowed effect. Derive identity from the server callback and look up price, inventory and permissions on the server.
 2. Bound request frequency per player before expensive work. Reject unknown IDs, oversized strings, non-finite numbers and out-of-range quantities. For targets verify ancestry, distance and current interaction state on the server.
 3. Serialize mutations per account. Recheck eligibility after yields, deduplicate operation IDs within their proper scope and release locks on failure. Clear transient counters on departure.

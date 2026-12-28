@@ -7,6 +7,8 @@ description: "Use when routing Roblox SoundService mixes, creating regional ambi
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Inventory authorized audio by asset, creator, permission, license scope and intended experience. Verify playback access in the target context. Route legacy Sound objects through SoundGroups for music, ambience, interface and effects. Keep local preferences separate from shared defaults.
 2. Parent positional cues to Attachments or parts and tune rolloff by walking a near, middle and far route. Play UI cues locally without distance attenuation. Give overlapping ambient regions a priority and exit margin so boundary jitter cannot restart loops.
 3. Crossfade two authorized music channels locally. Cancel previous fades on a new request, interpolate from current gains and stop the outgoing channel only if its transition is still current. Cap overlapping voices, reuse short cues and release idle loops. Preserve mute and per-group volume through respawns.

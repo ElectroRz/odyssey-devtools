@@ -7,6 +7,8 @@ description: "Use for Roblox core loops, onboarding friction, progression goals 
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Write the loop as action, readable response, reward and next decision. Map the first session from spawn to the first unaided repetition and identify the earliest possible failure.
 2. Prototype one interaction with immediate feedback and a recoverable failure. Introduce the next instruction only when its action becomes available. Provide a skip path for returning players.
 3. Define ordered funnel events for spawn, first attempt, success and repeat. Count unique eligible players per cohort and compare completion rates and time to success under one changed variable.

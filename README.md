@@ -2,11 +2,11 @@
 
 **Roblox development skills for Codex and Claude Code, alongside a read-only Studio audit plugin.**
 
-The **v0.3.0 candidate** includes [27 specialized skills](docs/SKILLS.md) for art production, engineering and game operations. Use the library independently of the unchanged v0.1.0 plugin. Live Studio verification remains [open](docs/STUDIO_TEST.md).
+The **v0.3.1 candidate** includes [27 specialized skills](docs/SKILLS.md) for art production, engineering and game operations. Use the library independently of the unchanged v0.1.0 plugin. Live Studio verification remains [open](docs/STUDIO_TEST.md).
 
 ## Install the skills
 
-From PowerShell 7 in this checkout, preview installation into an existing game repository. Remove `-WhatIf` to apply.
+From Windows PowerShell 5.1 or PowerShell 7 in this checkout, preview installation into an existing game repository. Remove `-WhatIf` to apply. Preview checks both client paths and existing files. Read the [path and cloud storage limitations](docs/INSTALL.md#compatibility-and-safety) before using a synced folder.
 
 ```powershell
 ./scripts/install.ps1 -Project "C:\Projects\MyGame" -WhatIf
@@ -57,7 +57,7 @@ The checked-in distribution is generated using the Python builder.
 
 ## Automated tests
 
-Check the skill library and installer with Python 3.10+ and PowerShell 7.3+. The standalone example uses Lune.
+Check the skill library with Python 3.10+ and run the installer tests with PowerShell 7 or Windows PowerShell 5.1 (replace `pwsh` with `powershell.exe`). The standalone example uses Lune.
 
 ```sh
 python scripts/skills.py

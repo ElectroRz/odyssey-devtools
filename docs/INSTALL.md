@@ -1,6 +1,6 @@
 # Install agent skills
 
-Use PowerShell 7+ at the root of a trusted checkout containing skills.json. The public v0.2.0 tag contains the previous library. Use the candidate checkout for the expanded catalog. Choose an existing project directory. A preview makes no changes.
+Start Windows PowerShell 5.1 or PowerShell 7 at the root of a trusted checkout containing skills.json. These instructions cover the v0.3.1 candidate. The latest published version is [v0.3.0](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.3.0). Choose an existing project directory. Run the preview first, then remove -WhatIf or choose a narrower selection.
 
 ```powershell
 ./scripts/install.ps1 -Project "C:\Projects\MyGame" -WhatIf
@@ -18,7 +18,15 @@ Omit -Agent for both. Omitting -Project targets the current directory. For perso
 
 Choose one command. Without -Skill the entire [catalog](SKILLS.md) is selected. Supply exact names as a PowerShell array for a subset. Only selected skill files and their bundled references are copied. Project instructions, Blender, Roblox Studio, MCP and Rojo are separate. Start a new client session and check for a selected skill. If missing, check the selected root, client settings and skill discovery support.
 
-The installer rejects linked skill paths and checks all selected files before copying. On a write error it attempts to remove newly created files and empty directories in reverse order. Review warnings after an interruption. Avoid concurrent changes during installation. Rollback cannot cover process termination.
+## Compatibility and safety
+
+Preview runs the same source, path and conflict checks as installation without creating destination files or directories. It cannot guarantee write access, free space or that paths will remain unchanged. A source SHA-256 digest is checked again before copying. This detects changes during installation and does not authenticate the checkout.
+
+Use local filesystem paths. The installer rejects symbolic links, junctions and unknown reparse points along the inspected paths. On Windows it reads the [reparse tag](https://learn.microsoft.com/windows/win32/fileio/reparse-point-tags) and accepts only the [Cloud Files tag family](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/c8e77b37-3909-4fe6-a4ea-2b9d423b1ee4) for reparse points. If tag inspection is unavailable or blocked, use an ordinary local folder. Real OneDrive behavior remains unverified. Make synced files available locally before preview because reading placeholders can trigger downloads.
+
+The installer compares existing Markdown as strict UTF-8, treating LF and CRLF as equivalent. Changes to case, spaces, a byte order mark or a final newline still conflict. Existing line endings are preserved. Repository validation still requires canonical LF skill sources and byte-identical mirrors.
+
+On a write error the installer attempts to remove newly created files and empty directories in reverse order. Review warnings after an interruption. Avoid concurrent changes during installation. Rollback cannot cover process termination.
 
 Identical files are skipped. A differing file or existing incomplete skill folder stops preflight. To upgrade, compare against the old tag, back up custom content and move conflicting folders outside discovery paths before retrying. If interrupted during copying, inspect partial folders and rerun. To uninstall, remove only the installed roblox-* folders listed in the catalog after checking for local edits. Leave shared parent directories intact.
 

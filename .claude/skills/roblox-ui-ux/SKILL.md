@@ -7,9 +7,13 @@ description: "Use when implementing Roblox menus, HUDs, touch layouts, gamepad n
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. List primary actions and sketch loading, empty, ready, pending and error states. Define what keeps focus when a modal opens and where focus returns on close.
 2. Respect ScreenGui safe insets. Combine AnchorPoint and scale for placement with layout constraints and padding. Use AutomaticSize for expanding labels and a scrolling container for overflow.
 3. Bind buttons through Activated, set explicit selection neighbors where needed and pair color with icons or text. Disable duplicate submissions while pending and expose retry after failure.
+
+Keep the full-screen dimmer behind the dialog and block input to the underlying screen. Constrain interactive content to the safe area. Wrap long labels within a bounded width, let rows grow vertically and scroll the body before actions move off screen. Test with long translations and enlarged text.
 
 ## Pitfalls
 

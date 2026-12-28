@@ -7,6 +7,8 @@ description: "Use for server-authoritative Roblox abilities, hitboxes, damage re
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Define a server state machine for idle, windup, active, recovery and interruption. Resolve an ability ID against server config. Check actor state, resources, cooldown and target eligibility before reserving the cast. Use server time and a monotonic cast sequence.
 2. At the active tick query an oriented box or ray from a validated origin. Filter allies, range and occlusion, map parts to unique actors and deduplicate by cast, hit tick and actor. Resolve base damage, mitigation, shields and clamped health in a pure function. Specify refresh, stack cap and expiry for each status.
 3. Route player intent, auto-combat and NPC decisions through the same resolver. Break equal distances by stable actor ID. On a boss phase change invalidate prior casts. Replicate start time and cast ID for animation alignment and reconcile predicted visuals with the confirmed outcome.

@@ -7,9 +7,13 @@ description: "Use for Roblox auras, elemental abilities, impact bursts, cinemati
 
 ## Procedure
 
+Read and follow the project instructions that apply to the files and environment in scope.
+
 1. Draw a timing strip with anticipation, confirmed impact and decay. Anchor to named attachments. Use a Beam between endpoints for directed energy, paired Trail attachments for a moving edge and ParticleEmitter:Emit for finite sparks. Keep persistent auras separate from one-shot bursts.
 2. Choose an elemental shape and ColorSequence gradient. Fade size and transparency through lifetime and reserve peak brightness for impact. Trigger cosmetic playback locally from a validated event ID. Preserve hit warnings when reducing camera flash, bloom, reward confetti or cinematic layers.
 3. Budget continuous particles as Rate times mean lifetime per emitter plus overlapping bursts. Multiply by visible casters. Measure transparent screen coverage as well as counts. Cull distant cosmetics and provide reduced-motion and low-density presets. For pooled objects follow the [reset protocol](references/pooling.md).
+
+Set a shared per-client cap across all casters and effect pools. Budget both active slots and overlapping particles, reserve capacity for critical cues and drop distant decoration first. Release capacity on cancellation and expiry. Verify peak counts under simultaneous casts and return to baseline after cleanup.
 
 ## Pitfalls
 
