@@ -1,0 +1,89 @@
+{
+  "version": "0.3.0",
+  "skills": {
+    "roblox-analytics": [
+      "SKILL.md"
+    ],
+    "roblox-animation": [
+      "SKILL.md"
+    ],
+    "roblox-architect": [
+      "SKILL.md"
+    ],
+    "roblox-art-direction": [
+      "SKILL.md",
+      "references/review.md"
+    ],
+    "roblox-audio": [
+      "SKILL.md"
+    ],
+    "roblox-blender": [
+      "SKILL.md",
+      "references/pipeline.md"
+    ],
+    "roblox-character-design": [
+      "SKILL.md"
+    ],
+    "roblox-combat": [
+      "SKILL.md"
+    ],
+    "roblox-cross-platform": [
+      "SKILL.md"
+    ],
+    "roblox-data": [
+      "SKILL.md"
+    ],
+    "roblox-economy": [
+      "SKILL.md"
+    ],
+    "roblox-game-design": [
+      "SKILL.md"
+    ],
+    "roblox-inventory": [
+      "SKILL.md"
+    ],
+    "roblox-liveops": [
+      "SKILL.md"
+    ],
+    "roblox-luau": [
+      "SKILL.md"
+    ],
+    "roblox-monetization": [
+      "SKILL.md"
+    ],
+    "roblox-multiplayer": [
+      "SKILL.md"
+    ],
+    "roblox-performance": [
+      "SKILL.md"
+    ],
+    "roblox-procedural-generation": [
+      "SKILL.md"
+    ],
+    "roblox-release": [
+      "SKILL.md"
+    ],
+    "roblox-rojo": [
+      "SKILL.md"
+    ],
+    "roblox-security": [
+      "SKILL.md"
+    ],
+    "roblox-studio-mcp": [
+      "SKILL.md"
+    ],
+    "roblox-testing": [
+      "SKILL.md"
+    ],
+    "roblox-ui-ux": [
+      "SKILL.md"
+    ],
+    "roblox-vfx": [
+      "SKILL.md",
+      "references/pooling.md"
+    ],
+    "roblox-world-builder": [
+      "SKILL.md"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Checkpoint rewards
 
+For a separate cooldown example run `lune run examples/combat.luau`. Hit.luau assumes finite server-owned values, nonnegative health and a positive cooldown. The five transitions cover early, exact, repeated, lethal and post-defeat actions. Network validation and target selection belong to the caller.
+
 Run `lune run examples/spec.luau` from the repository root. In Studio put Reward in a server-only ModuleScript. Use a dense array of nonnegative payouts from server configuration.
 
 ```luau

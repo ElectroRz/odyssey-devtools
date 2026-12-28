@@ -1,6 +1,6 @@
 ---
 name: roblox-economy
-description: "Use for Roblox reward tuning, currency sinks, shop prices and repeatable developer product fulfillment."
+description: "Use for Roblox reward tuning, currency sinks, shop prices and progression pacing. Use roblox-monetization for platform purchases."
 ---
 
 # Economy
@@ -9,7 +9,7 @@ description: "Use for Roblox reward tuning, currency sinks, shop prices and repe
 
 1. Build a ledger by cohort with starting balance, rewards per minute, spend frequency and target unlock time. Estimate time as remaining price divided by positive net income and flag unreachable targets.
 2. Simulate slow, typical and fast routes including loss streaks. Adjust one rate and compare time to first purchase, steady-state balance and free progression.
-3. Resolve offers and prices on the server. For developer products dispatch ProcessReceipt by ProductId and persist PurchaseId with the grant atomically. Acknowledge confirmed grants including duplicates and defer unresolved receipts with NotProcessedYet.
+3. Resolve offers and prices on the server. For soft currency recheck the balance and offer revision inside the same serialized update that debits and grants. For paid rewards include only confirmed grants in the ledger.
 
 ## Pitfalls
 
@@ -17,6 +17,6 @@ Never fulfill from a prompt close signal or a client-provided amount. Keep pass 
 
 ## Acceptance
 
-Reconcile final balance against every ledger entry. Test insufficient funds, concurrent buys and receipt replay after reconnect. Require one durable grant per purchase ID and record assumptions separately from observed data.
+Reconcile final balance against every ledger entry. Test insufficient funds, concurrent buys and operation replay after reconnect. Require one durable grant per transaction ID and record assumptions separately from observed data.
 
 [Official reference](https://create.roblox.com/docs/production/monetization/developer-products)

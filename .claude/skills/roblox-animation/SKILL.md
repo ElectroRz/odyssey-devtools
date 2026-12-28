@@ -1,6 +1,6 @@
 ---
 name: roblox-animation
-description: "Use for Roblox rig playback, animation markers, particle bursts, camera effects or tween transitions."
+description: "Use for Roblox rig playback, animation markers, camera motion or tween transitions. Use roblox-vfx for effect design and pooling."
 ---
 
 # Animation
@@ -8,7 +8,7 @@ description: "Use for Roblox rig playback, animation markers, particle bursts, c
 ## Procedure
 
 1. Check rig type, joint names, asset permission and Animator origin. For replicated characters use a server-created Animator. Start NPC tracks on the server.
-2. Load a track once per rig, select priority and fade time, then bind marker signals before Play. Trigger a bounded ParticleEmitter burst with Emit at the contact marker.
+2. Load a track once per rig, select priority and fade time, then bind marker signals before Play. Emit a cosmetic cue at the contact marker and pass the track instance or cast ID to the effects layer for cancellation.
 3. Cancel competing tweens on the same property. Disconnect marker handlers and retire attachments after their particles expire. Handle interruption, death and replacement of the character.
 
 ## Pitfalls
