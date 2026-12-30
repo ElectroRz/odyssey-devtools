@@ -120,10 +120,31 @@ try {
         if ((Get-FileHash $original).Hash -ne (Get-FileHash $item.FullName).Hash) { throw 'Content mismatch' }
     }
     Assert-Install (@(& $installer -Project $work).Count -eq 0) 'idempotence and content'
+    function Get-InstallSnapshot {
+        Get-ChildItem -LiteralPath "$work/.agents","$work/.claude" -Recurse -Force -File |
+            Sort-Object FullName | ForEach-Object {
+                "$($_.FullName)|$($_.LastWriteTimeUtc.Ticks)|$((Get-FileHash -LiteralPath $_.FullName).Hash)"
+            }
+    }
+    $beforeVerify = @(Get-InstallSnapshot)
     $verified = & $installer -Project $work -Verify
     Assert-Install ($verified -like "PASS $(2 * $expected) files match*") 'verify both clients'
     $selected = & $installer -Project $work -Agent Claude -Skill roblox-enemy-ai -Verify
     Assert-Install ($selected -like "PASS 2 files match*") 'verify selected skill with reference'
+    Assert-Install (!(Compare-Object $beforeVerify @(Get-InstallSnapshot))) 'verify leaves files and timestamps unchanged'
+    $guide = "$work/.claude/skills/roblox-enemy-ai/references/probes.md"
+    $savedGuide = Join-Path $work 'held-guide.md'
+    Move-Item -LiteralPath $guide -Destination $savedGuide
+    try {
+        $partial = @(Get-InstallSnapshot)
+        $incomplete = $false
+        try { & $installer -Project $work -Agent Claude -Skill roblox-enemy-ai -Verify }
+        catch { $incomplete = $_.Exception.Message -like 'Conflict:*' }
+        Assert-Install ($incomplete -and !(Test-Path -LiteralPath $guide) -and
+            !(Compare-Object $partial @(Get-InstallSnapshot))) 'verify rejects incomplete install without repair'
+    } finally {
+        Move-Item -LiteralPath $savedGuide -Destination $guide
+    }
     # Shadow HOME only in this test scope. Never install into the real profile.
     Set-Variable -Name HOME -Scope Local -Force -Value "$work/profile"
     [void][IO.Directory]::CreateDirectory($HOME)
