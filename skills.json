@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
+  "version": "0.4.0",
   "skills": {
     "roblox-analytics": [
       "SKILL.md"
@@ -30,17 +30,33 @@
     "roblox-cross-platform": [
       "SKILL.md"
     ],
+    "roblox-daily-progression": [
+      "SKILL.md",
+      "references/windows.md"
+    ],
     "roblox-data": [
       "SKILL.md"
     ],
+    "roblox-dungeon-runs": [
+      "SKILL.md",
+      "references/failures.md"
+    ],
     "roblox-economy": [
       "SKILL.md"
+    ],
+    "roblox-enemy-ai": [
+      "SKILL.md",
+      "references/probes.md"
     ],
     "roblox-game-design": [
       "SKILL.md"
     ],
     "roblox-inventory": [
       "SKILL.md"
+    ],
+    "roblox-live-expansion": [
+      "SKILL.md",
+      "references/rollout.md"
     ],
     "roblox-liveops": [
       "SKILL.md"
@@ -74,6 +90,10 @@
     ],
     "roblox-testing": [
       "SKILL.md"
+    ],
+    "roblox-training-loop": [
+      "SKILL.md",
+      "references/cycle.md"
     ],
     "roblox-ui-ux": [
       "SKILL.md"

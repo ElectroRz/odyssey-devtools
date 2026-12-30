@@ -1,5 +1,16 @@
 # Roadmap
 
+## Reusable gameplay modules
+
+- Evaluate a clock-injected cooldown helper with explicit pause and restart semantics.
+- Prototype a reward ledger adapter against duplicate deliveries and ambiguous writes before considering persistence integration.
+- Evaluate an encounter participation tracker only after defining disconnect, reconnect and contribution fixtures. Keep it independent of damage and payout rules.
+
+## Compatibility and tooling
+
+- Evaluate opt-in upgrades using a trusted prior manifest, per-file digests, a dry-run diff and recoverable backups. Keep modified and unknown files untouched.
+- Test imported ModuleScripts and route contracts in disposable places, then record client and server results independently.
+
 - Validate the Blender export guide with calibrated FBX and GLB fixtures and compare Studio captures on real devices.
 - Review read-only MeshPart, animation and active effect inventories. Require synthetic fixtures and measured false positives before flagging collision or performance issues.
 

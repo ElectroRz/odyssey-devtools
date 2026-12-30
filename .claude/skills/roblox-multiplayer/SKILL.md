@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Use MessagingService for invalidation hints and MemoryStore for temporary coordination with expiry. Reconcile missed notifications from durable records. Project confirmed scores into an OrderedDataStore for global rankings and reconcile stale projections against the canonical score.
 3. For gifts persist a sender debit and pending transfer ID together. Credit the recipient once by that ID, then mark delivered. Retry incomplete steps from the durable pending list. Notify only after confirmation and deduplicate notifications. Define manual reconciliation for conflicting terminal states.
 
+For instanced matches namespace messages, pending transfers and subscriptions by match ID. Reject stale callbacks from closed matches. On disconnect release transient resources after the grace period without deleting unsettled transfers. Test reconnect into another match before the old notification arrives.
+
 ## Pitfalls
 
 Never grant from a message alone or block the server waiting for a client callback. A timeout is not proof of failed credit. Do not refund without confirming the recipient can no longer claim.

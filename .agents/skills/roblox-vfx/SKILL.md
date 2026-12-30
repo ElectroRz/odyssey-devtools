@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Set a shared per-client cap across all casters and effect pools. Budget both active slots and overlapping particles, reserve capacity for critical cues and drop distant decoration first. Release capacity on cancellation and expiry. Verify peak counts under simultaneous casts and return to baseline after cleanup.
 
+On each target tier test trails at reduced frame cadence, abrupt turns and teleports. Inspect gaps and long connecting streaks. Clear history across discontinuities and retest the fallback against that device's budget.
+
 ## Pitfalls
 
 Never let effects determine damage or obscure targeting. Disabling emission leaves live particles behind. Avoid delayed cleanup that can destroy a reassigned object.

@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.3.1 — Compatibility & Reliability (release candidate)
+## 0.4.0 — Engineering & RPG Foundations (release candidate)
+
+- Added five RPG and simulator workflows with optional guides. Updated 21 existing skills and kept all previous names.
+- Added independent Luau modules for transitions, target scoring and weighted loot, with deterministic tests.
+- Added read-only installation verification, synthetic compatibility and artifact checks, and Windows installer coverage in CI. Updated checkout to v6.
+- Preserved the Studio plugin and MIT license.
+
+## 0.3.1 — Compatibility & Reliability
 
 - Support Windows PowerShell 5.1 alongside PowerShell 7. Check project ancestors and selected paths during preview and installation.
 - Distinguish Windows Cloud Files markers from redirects. Real OneDrive synchronization remains unverified.

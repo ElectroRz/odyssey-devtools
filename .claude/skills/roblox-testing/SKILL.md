@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Check undeclared identifiers and missing imports with the project analyzer. Load each changed entry point from a clean runtime with the documented path mappings. Verify that mocks do not accidentally supply missing globals. Record unavailable engine dependencies separately from passing unit tests.
 
+Compare discovered suite paths with the expected list. Exercise both branches of each new gate through the public entry point and inspect actual writes. Temporarily invert a condition in a disposable fixture and require the relevant regression to fail before restoring it.
+
 ## Pitfalls
 
 Do not interpret a mocked service as platform coverage. Avoid arbitrary sleeps, production data and tests that pass when no cases run.

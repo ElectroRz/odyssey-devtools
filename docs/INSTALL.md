@@ -1,6 +1,6 @@
 # Install agent skills
 
-Start Windows PowerShell 5.1 or PowerShell 7 at the root of a trusted checkout containing skills.json. These instructions cover the v0.3.1 candidate. The latest published version is [v0.3.0](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.3.0). Choose an existing project directory. Run the preview first, then remove -WhatIf or choose a narrower selection.
+Start Windows PowerShell 5.1 or PowerShell 7 at the root of a trusted checkout containing skills.json. These instructions cover the v0.4.0 candidate. The latest published version is [v0.3.1](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.3.1). Choose an existing project directory. Run the preview first, then remove -WhatIf or choose a narrower selection.
 
 ```powershell
 ./scripts/install.ps1 -Project "C:\Projects\MyGame" -WhatIf
@@ -17,6 +17,19 @@ Omit -Agent for both. Omitting -Project targets the current directory. For perso
 | [Claude Code](https://code.claude.com/docs/en/skills) | .claude/skills/ |
 
 Choose one command. Without -Skill the entire [catalog](SKILLS.md) is selected. Supply exact names as a PowerShell array for a subset. Only selected skill files and their bundled references are copied. Project instructions, Blender, Roblox Studio, MCP and Rojo are separate. Start a new client session and check for a selected skill. If missing, check the selected root, client settings and skill discovery support.
+
+## Verify or upgrade
+
+Run the same selection with `-Verify` to compare installed files against the checkout without writing.
+
+```powershell
+./scripts/install.ps1 -Project "C:\Projects\MyGame" -Verify
+./scripts/install.ps1 -Project "C:\Projects\MyGame" -Agent Codex -Skill roblox-enemy-ai -Verify
+```
+
+Missing files, mismatches and unsafe paths fail verification. Success reports the manifest version matched by the selected content. It does not prove which version was originally installed, client discovery or the absence of extra files. Use the old checkout to verify a prior installation. All 27 previous names are retained. To add only new workflows, select their names from the catalog.
+
+The manifest lists expected paths and a version, without trusted per-file hashes for earlier installations. Version alone cannot distinguish an old file from a user edit. Automatic replacement and pruning are therefore disabled. Stage upgrades in a separate empty project and compare versions before moving any conflicting folder aside.
 
 ## Compatibility and safety
 

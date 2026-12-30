@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Record three separate outcomes per target. Emulation checks layout, input exercises check bindings and focus, and physical hardware checks touch reach, performance and device behavior. Include device and controller models where used. Never promote a simulated input pass to a hardware pass.
 
+For dynamic catalogs repeat selection, last-row scrolling and focus recovery on each available input path. Record missing device and input combinations explicitly. Simulated pointer events cannot demonstrate touch reach or controller focus.
+
 ## Pitfalls
 
 Do not infer input solely from screen size. Never report emulator runs as physical-device passes or platform certification. Avoid oscillating quality on individual slow frames.

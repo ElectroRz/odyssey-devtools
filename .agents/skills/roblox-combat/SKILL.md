@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. At the active tick query an oriented box or ray from a validated origin. Filter allies, range and occlusion, map parts to unique actors and deduplicate by cast, hit tick and actor. Resolve base damage, mitigation, shields and clamped health in a pure function. Specify refresh, stack cap and expiry for each status.
 3. Route player intent, auto-combat and NPC decisions through the same resolver. Break equal distances by stable actor ID. On a boss phase change invalidate prior casts. Replicate start time and cast ID for animation alignment and reconcile predicted visuals with the confirmed outcome.
 
+For cooperative bosses define the roster snapshot, scaling curve, contribution criteria and reconnect policy. Rehearse phase changes during windup and removal of participants. Probe corners and elevation for unintended safe spots while preserving designed cover.
+
 ## Pitfalls
 
 Never accept client damage, hit lists or animation markers as proof of contact. Recheck living targets and interrupts after delays. Bound automatic targeting frequency.
