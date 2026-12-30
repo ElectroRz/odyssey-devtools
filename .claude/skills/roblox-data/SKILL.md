@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Persist a pending reward with a stable operation ID. Apply the grant and mark it settled in one conditional update. A timeout may follow a successful write. Reconcile against durable state under the same ID before retrying or clearing pending work. Test a lost acknowledgement followed by reconnect and require exactly one credit.
 
+For compatible schema extensions, patch owned fields and preserve unknown nested keys. Round-trip both published → candidate → published and candidate → published → candidate saves. If an older writer rebuilds the record destructively, gate new writes or drain that writer before rollout.
+
 ## Pitfalls
 
 Never replace an unreadable profile with defaults or perform grants inside a retried callback. Use a separate test universe for integration checks.

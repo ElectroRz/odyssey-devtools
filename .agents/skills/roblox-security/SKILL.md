@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Bound request frequency per player before expensive work. Reject unknown IDs, oversized strings, non-finite numbers and out-of-range quantities. For targets verify ancestry, distance and current interaction state on the server.
 3. Serialize mutations per account. Recheck eligibility after yields, deduplicate operation IDs within their proper scope and release locks on failure. Clear transient counters on departure.
 
+Derive payload ceilings from the largest documented legitimate operation, including batching overhead. Test the maximum and one unit above. Whitelist mutable fields and reject attempts to supply reserved item provenance, ownership or grant metadata.
+
 ## Pitfalls
 
 Never accept a client balance, timestamp or claimed user ID as authority. Client cooldowns only provide feedback. Keep secrets out of replicated modules.

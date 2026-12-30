@@ -8,7 +8,8 @@ param(
     [ValidateSet('Both','Codex','Claude')]
     [string]$Agent = 'Both',
     [ValidateNotNullOrEmpty()]
-    [string[]]$Skill
+    [string[]]$Skill,
+    [switch]$Verify
 )
 $ErrorActionPreference = 'Stop'
 $onWindows = [IO.Path]::DirectorySeparatorChar -eq '\'
@@ -104,6 +105,7 @@ $targets = @()
 if ($Agent -ne 'Claude') { $targets += '.agents' }
 if ($Agent -ne 'Codex') { $targets += '.claude' }
 
+$checkedFiles = 0
 # Validate the entire selection and both clients before writing.
 $pending = foreach ($name in $names) {
     $files = @($library[$name].Value)
@@ -124,6 +126,7 @@ $pending = foreach ($name in $names) {
             foreach ($dir in @("$root/$target","$root/$target/skills")) {
                 [void](Test-InstallPath $dir $true)
             }
+            $checkedFiles++
             if (Test-InstallPath $base $true) {
                 [void](Test-InstallPath (Split-Path $to) $true)
                 if (!(Test-InstallPath $to $false) -or ![string]::Equals($text, (Read-SkillText $to), [StringComparison]::Ordinal)) {
@@ -134,6 +137,14 @@ $pending = foreach ($name in $names) {
             }
         }
     }
+}
+
+if ($Verify) {
+    if (@($pending | Where-Object { $null -ne $_ }).Count) {
+        throw "Missing installation file: $(@($pending)[0].To)"
+    }
+    Write-Output "PASS $checkedFiles files match manifest $($manifest.version) for $Agent"
+    return
 }
 
 $created = [Collections.Generic.Stack[string]]::new()

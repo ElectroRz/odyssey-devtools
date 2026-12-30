@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Keep the full-screen dimmer behind the dialog and block input to the underlying screen. Constrain interactive content to the safe area. Wrap long labels within a bounded width, let rows grow vertically and scroll the body before actions move off screen. Test with long translations and enlarged text.
 
+For catalog screens enumerate every supported entry against its rendered card and action. Capture empty, locked, owned, unavailable, loading and error states with long names. Check counts and scroll access after filtering and reopening.
+
 ## Pitfalls
 
 Avoid mouse-only hover instructions, hard-coded desktop offsets and unbounded TextScaled. Do not show a successful purchase before server confirmation.

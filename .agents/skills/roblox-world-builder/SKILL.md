@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Group models by zone with intentional pivots. Separate collision proxies from decoration. Disable unnecessary collisions while preserving required raycast and touch behavior.
 3. Establish a Lighting and Atmosphere baseline, then add local lights at decision points. Test silhouettes in low graphics settings and revisit zones with streaming enabled.
 
+Give landmarks stable IDs. Drive art placement and navigation markers from one plan. Measure walks in minutes on the final built route, including waits and streamed transitions. Compare endpoints against the plan and record actual travel separately from distance divided by speed.
+
 ## Pitfalls
 
 Avoid giant persistent models or infinite waits for distant descendants. Never use a client-visible barrier as the sole progression check.

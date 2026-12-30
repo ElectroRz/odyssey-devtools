@@ -2,7 +2,14 @@
 
 **Roblox development skills for Codex and Claude Code, alongside a read-only Studio audit plugin.**
 
-The **v0.3.1 candidate** includes [27 specialized skills](docs/SKILLS.md) for art production, engineering and game operations. Use the library independently of the unchanged v0.1.0 plugin. Live Studio verification remains [open](docs/STUDIO_TEST.md).
+The **v0.4.0 candidate** includes [32 specialized skills](docs/SKILLS.md) for art production, engineering and game operations. Use the library independently of the unchanged v0.1.0 plugin. Live Studio verification remains [open](docs/STUDIO_TEST.md).
+
+## Development domains
+
+- **RPGs and simulators** — [Five workflows](docs/SKILLS.md#rpg-and-simulator-progression) cover expansion, dungeon runs, enemy behavior, daily claims and training.
+- **Gameplay engineering** — [StateMachine, TargetSelector and LootRoller](modules/README.md) are standalone Luau modules. Try the [synthetic run](examples/foundations.luau) in Lune. The installer copies skills only.
+- **Release engineering** — [Compatibility fixtures](tests/fixtures/README.md) exercise mixed-version saves and packaged configuration checks.
+- **Studio tooling** — [Audit a project or selection](#studio-audit-plugin) with the original read-only plugin.
 
 ## Install the skills
 
@@ -65,6 +72,9 @@ python tests/test_skills.py
 pwsh -NoProfile -File tests/install.ps1
 lune run examples/spec.luau
 lune run examples/combat.luau
+lune run examples/foundations.luau
+lune run tests/foundations.luau
+python tests/test_contracts.py
 ```
 
 The audit core and mocked Studio adapter use the shared Lua/Luau language subset. Run with a standard Lua 5.3 or 5.4 interpreter:

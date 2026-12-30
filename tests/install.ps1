@@ -45,6 +45,10 @@ try {
     Assert-Conflict $work 'non-directory client path'
     Assert-Install ([IO.File]::ReadAllText($linked) -eq 'keep') 'wrong type preserved'
     [IO.File]::Delete($linked)
+    $missing = $false
+    try { & $installer -Project $work -Skill roblox-dungeon-runs -Verify }
+    catch { $missing = $_.Exception.Message -like 'Missing installation file:*' }
+    Assert-Install ($missing -and !(Test-Path "$work/.agents")) 'verify missing selection without writing'
     $invalid = $false
     try { & $installer -Project $work -Skill '../invalid' }
     catch { $invalid = $_.Exception.Message -like 'Unknown skill:*' }
@@ -78,6 +82,10 @@ try {
     $backup = [IO.File]::ReadAllBytes($ref)
     Set-Content -LiteralPath $ref -Value 'local'
     Assert-Conflict $work 'reference conflict'
+    $mismatch = $false
+    try { & $installer -Project $work -Agent Codex -Skill roblox-blender -Verify }
+    catch { $mismatch = $_.Exception.Message -like 'Conflict:*' }
+    Assert-Install ($mismatch -and (Get-Content $ref) -eq 'local') 'verify preserves edited reference'
     Assert-Install ((Get-Content $ref) -eq 'local' -and !(Test-Path "$work/.claude")) 'reference preserved'
     $lf = [Text.Encoding]::UTF8.GetString($backup).Replace([Environment]::NewLine, [string][char]10)
     $crlf = $lf.Replace([string][char]10, [string][char]13 + [char]10)
@@ -112,6 +120,10 @@ try {
         if ((Get-FileHash $original).Hash -ne (Get-FileHash $item.FullName).Hash) { throw 'Content mismatch' }
     }
     Assert-Install (@(& $installer -Project $work).Count -eq 0) 'idempotence and content'
+    $verified = & $installer -Project $work -Verify
+    Assert-Install ($verified -like "PASS $(2 * $expected) files match*") 'verify both clients'
+    $selected = & $installer -Project $work -Agent Claude -Skill roblox-enemy-ai -Verify
+    Assert-Install ($selected -like "PASS 2 files match*") 'verify selected skill with reference'
     # Shadow HOME only in this test scope. Never install into the real profile.
     Set-Variable -Name HOME -Scope Local -Force -Value "$work/profile"
     [void][IO.Directory]::CreateDirectory($HOME)

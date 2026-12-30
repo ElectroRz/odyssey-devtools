@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Reserve edge loops at bending joints. Apply scale on a working copy before beveling or binding. Add narrow bevels to catch highlights and weighted normals on broad hard surfaces where shading benefits. Inspect face orientation, degenerate faces and intentional boundaries. Unwrap at hidden seams, check a grid and bake material detail to supported texture maps.
 3. Bind deform bones in rest pose, normalize weights and test extremes. Make lower-detail copies by removing unseen loops and small bevels while preserving silhouette, pivot, seams and joint motion. Export only the intended meshes and armature. Follow the [round-trip checks](references/pipeline.md) for FBX or GLB.
 
+For batches, group exports by destination region and sum visible LOD costs against its scene budget. Log failed assets individually and prevent a stale previous export from entering a successful batch.
+
 ## Pitfalls
 
 Never reset an artist's scene, apply transforms blindly to an animated rig or assume procedural shader nodes survive export. A render alone is a concept deliverable.

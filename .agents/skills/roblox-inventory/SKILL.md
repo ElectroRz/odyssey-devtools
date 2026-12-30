@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. For Equip Best sort eligible items by server-computed score and stable ID, then fill compatible slots within caps. Preserve pinned slots. For bulk deletion deduplicate requested IDs and recheck ownership, locks, favorites and equipped state against the latest revision. Reject stale previews.
 3. Build a candidate profile for each operation. For crafting or transformation require distinct valid inputs, capacity and a known recipe. Consume inputs, allocate stable output IDs, update Index and record operation result in one versioned profile commit. On retry return the recorded result for the same request.
 
+Keep creation source, originating operation and owner in server-controlled metadata. Allow edits only to named presentation fields. When transforming items, retain a lineage reference and test a batch at the largest supported recipe size.
+
 ## Pitfalls
 
 Never remove items while validating a batch. Do not trust a client rarity, reuse an operation key for different inputs or reroll outputs inside a retried storage callback.

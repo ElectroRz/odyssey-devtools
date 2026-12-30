@@ -26,6 +26,16 @@ Names below omit the roblox- prefix. Stop at the last step relevant to the reque
 - [roblox-ui-ux](../.agents/skills/roblox-ui-ux/SKILL.md) — Layouts and feedback
 - [roblox-cross-platform](../.agents/skills/roblox-cross-platform/SKILL.md) — Input and device coverage
 
+## RPG and simulator progression
+
+- [roblox-live-expansion](../.agents/skills/roblox-live-expansion/SKILL.md) — Permanent content gates and rollback
+- [roblox-dungeon-runs](../.agents/skills/roblox-dungeon-runs/SKILL.md) — Party admission, run isolation and payout recovery
+- [roblox-enemy-ai](../.agents/skills/roblox-enemy-ai/SKILL.md) — Pursuit, leashing and navigation recovery
+- [roblox-daily-progression](../.agents/skills/roblox-daily-progression/SKILL.md) — Reset windows, streaks and durable claims
+- [roblox-training-loop](../.agents/skills/roblox-training-loop/SKILL.md) — Cadence, capacity and conversion
+
+For party encounters, start with dungeon-runs and add enemy-ai for pursuit or combat for damage. For recurring goals, start with daily-progression and add training-loop only if repeated actions supply progress. See the [independent modules](../modules/README.md) for reusable primitives.
+
 ## Gameplay and operations
 
 - [roblox-game-design](../.agents/skills/roblox-game-design/SKILL.md) — Core loops and onboarding

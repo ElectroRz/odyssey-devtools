@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Simulate slow, typical and fast routes including loss streaks. Adjust one rate and compare time to first purchase, steady-state balance and free progression.
 3. Resolve offers and prices on the server. For soft currency recheck the balance and offer revision inside the same serialized update that debits and grants. For paid rewards include only confirmed grants in the ledger.
 
+If capacity shapes pacing, derive it from accepted rate and desired time to fill. Separate lifetime, spendable and held counters. Specify additive and multiplicative stages, rounding and caps. Derive displayed chances from the same final weights used to draw and enumerate small ticket ranges for parity.
+
 ## Pitfalls
 
 Never fulfill from a prompt close signal or a client-provided amount. Keep pass ownership checks separate from repeatable products. Avoid floating-point currency drift by using integer units.

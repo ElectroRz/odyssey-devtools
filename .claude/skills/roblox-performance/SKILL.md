@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Tag every trace with build, device, graphics setting, route, load and capture interval. Keep warm-up and profiler overhead consistent. Flag thermal throttling, background work or missing samples and repeat affected runs before attributing a change to code. Report spread and exclusions.
 
+Set frame-time, memory and simultaneous-effect budgets per device tier. Capture low-frame-rate trails at fixed movement speed and compare continuity and cost against the same route without trails.
+
 ## Pitfalls
 
 Avoid optimizing from instance counts alone. Do not move authoritative physics to clients solely to improve a timing or compare different graphics settings.

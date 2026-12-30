@@ -8,11 +8,24 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Validate skills and mirrors
         run: python3 scripts/skills.py
       - name: Test synchronization and validation failures
         run: python3 tests/test_skills.py
+      - name: Check synthetic artifact and save contracts
+        run: python3 tests/test_contracts.py
+      - name: Run Luau examples and foundation checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip -o "$RUNNER_TEMP/lune.zip"
+          echo "319d7ffaca3a0c18ce3bea918f05a9c4d92baec66b9dde4b497d528bdead6b7e  $RUNNER_TEMP/lune.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/lune.zip" -d "$RUNNER_TEMP/lune-bin"
+          chmod +x "$RUNNER_TEMP/lune-bin/lune"
+          for suite in tests/*.luau examples/{combat,spec,foundations}.luau; do
+            "$RUNNER_TEMP/lune-bin/lune" run "$suite"
+          done
       - name: Test isolated installs
         shell: pwsh
         run: ./tests/install.ps1
@@ -22,3 +35,13 @@ jobs:
         run: lua5.4 tests/test_audit.lua
       - name: Check committed plugin matches source
         run: python3 tests/test_build.py
+  windows-install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test Windows PowerShell 5.1
+        shell: powershell
+        run: ./tests/install.ps1
+      - name: Test PowerShell 7
+        shell: pwsh
+        run: ./tests/install.ps1

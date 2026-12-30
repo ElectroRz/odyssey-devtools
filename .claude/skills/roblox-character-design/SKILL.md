@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Build expression variants using brow angle, eyelid and mouth shapes. Group hair into large locks with a secondary layer framing the face. Test collar, sleeves and accessory sockets against extreme poses. Separate detachable clothing from the base rig and document attachment names and offsets.
 3. Keep one family feature across tiers. Distinguish rarity by contour and material as well as hue. For a transformation change proportions or stance while preserving a recognizable landmark. Check idle, run and attack on the same skeleton or specify a retarget plan. Share meshes and textures and simplify distant hair and accessories.
 
+For an evolution chain overlay adjacent silhouettes at equal projected size. Preserve a family landmark and change a readable mass per stage. Review the lineup at the LOD used for distant characters.
+
 ## Pitfalls
 
 Do not copy a recognizable character, hide a combat tell behind hair or spend the entire scene budget on a single hero preview. Keep hit geometry independent of cosmetic size.

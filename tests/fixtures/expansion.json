@@ -1,0 +1,10 @@
+{
+  "published": {"schema": 1, "coins": 4, "settings": {"sound": true, "legacy": "keep"}},
+  "candidate": {"schema": 1, "coins": 4, "settings": {"sound": true, "routeHints": false}, "claims": {"trial": "paid"}},
+  "config": {
+    "flags": {"hub": true, "trial": false},
+    "requires": {"trial": ["hub"]},
+    "regions": ["spawn", "hub", "trial"],
+    "routes": [["spawn", "hub"], ["hub", "trial"], ["trial", "hub"]]
+  }
+}

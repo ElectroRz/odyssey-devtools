@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Register one server ProcessReceipt dispatcher. Resolve ProductId using a durable catalog including retired products. If the player or profile is unavailable, defer with NotProcessedYet. Within one profile update check PurchaseId, apply the grant and record its ID together. Return PurchaseGranted only after durable confirmation, including already committed receipts.
 3. For timed benefits use a defined start or extension rule and stable grant timestamp. Handle receipts out of order. For scarce stock model reservation, expiry and late fulfillment before enabling sales. A profile write cannot atomically update a separate global stock key. Block launch if a paid entitlement could be lost.
 
+For scarce offers persist reservations with buyer, offer revision and expiry. Bind each receipt to at most one eligible reservation. Quarantine conflicting IDs for reconciliation. Hide checkout when price or authorization is unavailable, but retain the sold benefit for late receipts. Record grant provenance and emit secondary effects only after durable confirmation.
+
 ## Pitfalls
 
 Never grant from prompt completion, discard delayed purchases or assume delivery order. Separate simulated receipts from live purchases. Do not spend Robux to validate a mock.
