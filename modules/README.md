@@ -19,3 +19,7 @@ Use dot calls. `machine.state()` returns the current ID, `machine.terminal()` re
 `LootRoller.new(entries)` snapshots a dense array of records such as `{id = "leaf", weight = 1}`. IDs must be unique nonempty strings. Weights must be nonnegative integers with total from 1 through 2147483647. Zero-weight entries never win.
 
 `pool.roll(draw)` returns an ID. Supply a trusted function that takes the total and returns a uniform integer from 1 through that total inclusive. A fixed ticket is appropriate only in tests. `pool.probabilities` is a frozen dictionary of fractions by ID, including zero weights. Multiply by 100 for percentages and round only for display. Rebuild the pool after modifiers change. Granting, deduplication and purchase policy remain the caller's responsibility.
+
+## Advanced engineering
+
+See the [five additional APIs](ADVANCED.md) for performance summaries, scheduled work, perception, traffic limits and cleanup.

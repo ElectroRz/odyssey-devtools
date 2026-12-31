@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "skills": {
     "roblox-analytics": [
       "SKILL.md"
@@ -24,6 +24,10 @@
     "roblox-character-design": [
       "SKILL.md"
     ],
+    "roblox-checkpoint-workflow": [
+      "SKILL.md",
+      "references/templates.md"
+    ],
     "roblox-combat": [
       "SKILL.md"
     ],
@@ -35,7 +39,8 @@
       "references/windows.md"
     ],
     "roblox-data": [
-      "SKILL.md"
+      "SKILL.md",
+      "references/recovery.md"
     ],
     "roblox-dungeon-runs": [
       "SKILL.md",
@@ -46,6 +51,7 @@
     ],
     "roblox-enemy-ai": [
       "SKILL.md",
+      "references/perception.md",
       "references/probes.md"
     ],
     "roblox-game-design": [
@@ -67,11 +73,16 @@
     "roblox-monetization": [
       "SKILL.md"
     ],
+    "roblox-multi-place": [
+      "SKILL.md",
+      "references/topology.md"
+    ],
     "roblox-multiplayer": [
       "SKILL.md"
     ],
     "roblox-performance": [
-      "SKILL.md"
+      "SKILL.md",
+      "references/diagnosis.md"
     ],
     "roblox-procedural-generation": [
       "SKILL.md"
@@ -84,6 +95,10 @@
     ],
     "roblox-security": [
       "SKILL.md"
+    ],
+    "roblox-streaming": [
+      "SKILL.md",
+      "references/boundaries.md"
     ],
     "roblox-studio-mcp": [
       "SKILL.md"

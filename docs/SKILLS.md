@@ -49,6 +49,10 @@ For party encounters, start with dungeon-runs and add enemy-ai for pursuit or co
 
 ## Engineering and delivery
 
+- [roblox-checkpoint-workflow](../.agents/skills/roblox-checkpoint-workflow/SKILL.md) — Incremental work, interruption recovery and evidence templates
+- [roblox-streaming](../.agents/skills/roblox-streaming/SKILL.md) — Client residency, travel and open-world boundaries
+- [roblox-multi-place](../.agents/skills/roblox-multi-place/SKILL.md) — Place boundaries, reserved servers and handoff recovery
+
 - [roblox-architect](../.agents/skills/roblox-architect/SKILL.md) — Ownership and dependencies
 - [roblox-luau](../.agents/skills/roblox-luau/SKILL.md) — Types and module contracts
 - [roblox-security](../.agents/skills/roblox-security/SKILL.md) — Trust boundaries

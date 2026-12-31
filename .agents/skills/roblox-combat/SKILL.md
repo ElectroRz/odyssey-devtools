@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 For cooperative bosses define the roster snapshot, scaling curve, contribution criteria and reconnect policy. Rehearse phase changes during windup and removal of participants. Probe corners and elevation for unintended safe spots while preserving designed cover.
 
+For bosses reserve telegraph windows across attackers. On phase change cancel obsolete casts and clear their warnings before rescheduling. If repeated control can permanently interrupt attacks, define a visible resistance window or diminishing durations. Replay simultaneous interrupts, party size changes and reduced-effects mode. Check that every damaging tick follows a readable cue and a viable response.
+
 ## Pitfalls
 
 Never accept client damage, hit lists or animation markers as proof of contact. Recheck living targets and interrupts after delays. Bound automatic targeting frequency.

@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Keep creation source, originating operation and owner in server-controlled metadata. Allow edits only to named presentation fields. When transforming items, retain a lineage reference and test a batch at the largest supported recipe size.
 
+When capacity blocks delivery, retain a durable pending entitlement with its original provenance. Retry against the latest inventory and check ownership and completion in the same update. Test a full bag, reconnect, then free exactly one slot and submit the same claim twice.
+
 ## Pitfalls
 
 Never remove items while validating a batch. Do not trust a client rarity, reuse an operation key for different inputs or reroll outputs inside a retried storage callback.
