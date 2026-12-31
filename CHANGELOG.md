@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.4.0 — Engineering & RPG Foundations (release candidate)
+## 0.5.0 — Advanced Game Engineering (in review)
+
+- Added streaming, multi-place and checkpoint workflows and expanded eight existing skills. All earlier skill names and module APIs remain available.
+- Added performance and distance budgets, perception checks, token buckets and resource cleanup. Added deterministic examples and simulated recovery tests.
+- Documented profiling trials, deployment choices, review templates and a provisional cinematic design. The original Studio plugin is unchanged.
+
+## 0.4.0 — Engineering & RPG Foundations
 
 - Added five RPG and simulator workflows with optional guides. Updated 21 existing skills and kept all previous names.
 - Added independent Luau modules for transitions, target scoring and weighted loot, with deterministic tests.

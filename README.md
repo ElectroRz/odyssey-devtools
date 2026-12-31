@@ -1,27 +1,37 @@
 # Odyssey DevTools
 
-**Roblox development skills for Codex and Claude Code, alongside a read-only Studio audit plugin.**
+**Roblox engineering workflows, independent Luau modules and a read-only Studio audit plugin.**
 
-The **v0.4.0 candidate** includes [32 specialized skills](docs/SKILLS.md) for art production, engineering and game operations. Use the library independently of the unchanged v0.1.0 plugin. Live Studio verification remains [open](docs/STUDIO_TEST.md).
+The v0.5.0 review branch contains three components. Choose the one that fits your task. Each works independently.
 
-## Development domains
+| Component | What you get | Start here |
+| --- | --- | --- |
+| 35 agent skills | Task-specific instructions for Codex and Claude Code | [Catalog](docs/SKILLS.md) |
+| 8 Luau modules | Pure gameplay rules, scheduling, profiling summaries and cleanup | [Module APIs](modules/README.md) |
+| Studio plugin | A local inventory and review hints for a place or selection | [Plugin installation](#install-in-roblox-studio) |
 
-- **RPGs and simulators** — [Five workflows](docs/SKILLS.md#rpg-and-simulator-progression) cover expansion, dungeon runs, enemy behavior, daily claims and training.
-- **Gameplay engineering** — [StateMachine, TargetSelector and LootRoller](modules/README.md) are standalone Luau modules. Try the [synthetic run](examples/foundations.luau) in Lune. The installer copies skills only.
-- **Release engineering** — [Compatibility fixtures](tests/fixtures/README.md) exercise mixed-version saves and packaged configuration checks.
-- **Studio tooling** — [Audit a project or selection](#studio-audit-plugin) with the original read-only plugin.
+## Quick start
+
+Download the [latest stable release](https://github.com/ElectroRz/odyssey-devtools/releases/latest) or use a trusted checkout of this branch to evaluate the new workflows. Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
+
+```powershell
+$project = "C:\Projects\MyGame"
+./scripts/install.ps1 -Project $project -Skill roblox-performance -WhatIf
+./scripts/install.ps1 -Project $project -Skill roblox-performance
+./scripts/install.ps1 -Project $project -Skill roblox-performance -Verify
+```
 
 ## Install the skills
 
-From Windows PowerShell 5.1 or PowerShell 7 in this checkout, preview installation into an existing game repository. Remove `-WhatIf` to apply. Preview checks both client paths and existing files. Read the [path and cloud storage limitations](docs/INSTALL.md#compatibility-and-safety) before using a synced folder.
+Omit `-Skill` to select the whole library. Start a new agent session in the destination. Existing edits or incomplete skill folders stop installation. Review [installation, upgrade and path safety](docs/INSTALL.md) before changing an existing setup. The installer never imports modules or a plugin into a game.
 
-```powershell
-./scripts/install.ps1 -Project "C:\Projects\MyGame" -WhatIf
-```
+## Three practical examples
 
-See the [installation guide](docs/INSTALL.md) for global setup, conflicts and updates. Try asking your agent to use roblox-testing to add a regression case for a repeated checkpoint. Start with the [working example](examples/).
+1. **Investigate frame drops.** Ask your agent to use roblox-performance to compare a fixed traversal and combat route before and after reducing decorative layers. Start with the [measurement worksheet](.agents/skills/roblox-performance/references/diagnosis.md) and report unavailable device data.
+2. **Diagnose a late enemy reaction.** Run `lune run examples/advanced.luau` for a deterministic scheduling and visibility example. Use the [perception timeline](.agents/skills/roblox-enemy-ai/references/perception.md) to distinguish late sampling from blocked sight and slow movement.
+3. **Review a Studio scene.** In a blank test place, scan a selection, inspect the reported paths and repeat after a manual change. Follow the [smoke test](docs/STUDIO_TEST.md). Live Studio verification remains pending.
 
-The [benchmark protocol](benchmarks/) describes how to compare agents with and without skills. No performance gains are claimed.
+See the [engineering priorities](docs/ENGINEERING.md), [synthetic compatibility fixtures](tests/fixtures/README.md) and [benchmark protocol](benchmarks/). No performance gain or device certification is claimed.
 
 ## Studio audit plugin
 
@@ -64,7 +74,7 @@ The checked-in distribution is generated using the Python builder.
 
 ## Automated tests
 
-Check the skill library with Python 3.10+ and run the installer tests with PowerShell 7 or Windows PowerShell 5.1 (replace `pwsh` with `powershell.exe`). The standalone example uses Lune.
+Check the skill library with Python 3.10+ and run the installer tests with PowerShell 7 or Windows PowerShell 5.1 (replace `pwsh` with `powershell.exe`). The standalone examples use Lune 0.11.2 in CI.
 
 ```sh
 python scripts/skills.py
@@ -74,6 +84,9 @@ lune run examples/spec.luau
 lune run examples/combat.luau
 lune run examples/foundations.luau
 lune run tests/foundations.luau
+lune run examples/advanced.luau
+lune run tests/advanced.luau
+lune run tests/recovery.luau
 python tests/test_contracts.py
 ```
 

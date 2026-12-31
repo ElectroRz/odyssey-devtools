@@ -1,5 +1,11 @@
 # Roadmap
 
+## Measurement and field work
+
+- Run paired hardware trials with the [profiling worksheet](.agents/skills/roblox-performance/references/diagnosis.md) and publish only consented, sanitized data.
+- Compare room teardown and reconnect behavior across [deployment options](.agents/skills/roblox-multi-place/references/topology.md) in authorized staging environments.
+- Review the [cinematic proposal](docs/CINEMATICS.md) before prototyping. Measure a minimal cue first and defer an aura controller until design and device evidence exist.
+
 ## Reusable gameplay modules
 
 - Evaluate a clock-injected cooldown helper with explicit pause and restart semantics.
