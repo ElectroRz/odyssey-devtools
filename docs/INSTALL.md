@@ -1,6 +1,6 @@
 # Install agent skills
 
-Start Windows PowerShell 5.1 or PowerShell 7 at the root of a trusted checkout containing skills.json. These instructions cover the v0.5.0 review branch. For released builds use the documentation bundled with the [stable download](https://github.com/ElectroRz/odyssey-devtools/releases/latest). Choose an existing project directory. Run the preview first, then remove -WhatIf or choose a narrower selection.
+Start Windows PowerShell 5.1 or PowerShell 7 at the root of a trusted checkout containing skills.json. These instructions cover the [v0.5.0 stable release](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.5.0). Choose an existing project directory. Run the preview first, then remove -WhatIf or choose a narrower selection.
 
 ```powershell
 ./scripts/install.ps1 -Project "C:\Projects\MyGame" -WhatIf

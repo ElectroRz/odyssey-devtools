@@ -37,6 +37,7 @@ for tick = 0, 5 do
     check(count == 3)
 end
 rejects(function() Schedule.new({}) end)
+rejects(function() Schedule.new({{through = -0.5, period = 1}}) end)
 rejects(function() Schedule.new({bands[2], bands[1]}) end)
 rejects(function() Schedule.new({{through = 2, period = 0}}) end)
 rejects(function() scheduler.due(2, 0.5, 1) end)

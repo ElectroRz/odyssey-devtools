@@ -20,7 +20,7 @@ function DistanceBudget.new(bands: {Band})
         local band = rawget(bands, i)
         assert(type(band) == "table", "expected dense band list")
         local radius, period = band.through, band.period
-        assert(type(radius) == "number" and radius > previous and radius < math.huge, "unordered radius")
+        assert(type(radius) == "number" and radius >= 0 and radius > previous and radius < math.huge, "unordered radius")
         assert(integer(period) and period > 0, "invalid period")
         copy[i] = {through = radius, period = period}
         previous = radius

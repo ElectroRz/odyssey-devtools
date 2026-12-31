@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 — Advanced Game Engineering (in review)
+## 0.5.0 — Advanced Game Engineering
 
 - Added streaming, multi-place and checkpoint workflows and expanded eight existing skills. All earlier skill names and module APIs remain available.
 - Added performance and distance budgets, perception checks, token buckets and resource cleanup. Added deterministic examples and simulated recovery tests.

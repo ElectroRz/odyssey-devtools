@@ -2,7 +2,7 @@
 
 **Roblox engineering workflows, independent Luau modules and a read-only Studio audit plugin.**
 
-The v0.5.0 review branch contains three components. Choose the one that fits your task. Each works independently.
+Odyssey DevTools v0.5.0 includes three components. Choose the one that fits your task. Each works independently.
 
 | Component | What you get | Start here |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The v0.5.0 review branch contains three components. Choose the one that fits you
 
 ## Quick start
 
-Download the [latest stable release](https://github.com/ElectroRz/odyssey-devtools/releases/latest) or use a trusted checkout of this branch to evaluate the new workflows. Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
+Download the [v0.5.0](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.5.0). Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
 
 ```powershell
 $project = "C:\Projects\MyGame"
