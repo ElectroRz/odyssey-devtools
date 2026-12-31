@@ -4,6 +4,7 @@ if not plugin then return end
 local Core = require(script.Parent.AuditCore)
 local Adapter = require(script.Parent.StudioAdapter)
 local Selection = game:GetService("Selection")
+local TextService = game:GetService("TextService")
 local workspaceService = game:GetService("Workspace")
 
 local toolbar = plugin:CreateToolbar("Odyssey DevTools")
@@ -57,18 +58,29 @@ local status = make("TextLabel", {
 local scroll = make("ScrollingFrame", {
     Position = UDim2.fromOffset(14, 150), Size = UDim2.new(1, -28, 1, -164),
     BackgroundColor3 = colors.panel, BorderSizePixel = 0,
-    CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
-    ScrollBarThickness = 6, ScrollingDirection = Enum.ScrollingDirection.Y,
+    CanvasSize = UDim2.fromOffset(0, 0), Active = true, ClipsDescendants = true,
+    ScrollBarThickness = 10, ScrollBarImageColor3 = colors.muted, ScrollingDirection = Enum.ScrollingDirection.Y,
 }, root)
 make("UICorner", {CornerRadius = UDim.new(0, 6)}, scroll)
-local report = make("TextBox", {
-    Position = UDim2.fromOffset(9, 9), Size = UDim2.new(1, -22, 0, 20),
-    AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true, MultiLine = true,
-    ClearTextOnFocus = false, TextEditable = false, BackgroundTransparency = 1,
+local padding = 9
+local report = make("TextLabel", {
+    Position = UDim2.fromOffset(padding, padding), TextWrapped = true, BackgroundTransparency = 1,
     TextColor3 = colors.text, TextSize = 13, Font = Enum.Font.Code,
     TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
     Text = "No audit yet. Scan the project or selected instances. Findings are review hints.",
 }, scroll)
+
+-- Reserve the scrollbar gutter even when the report fits, so wrapping stays stable.
+local function layoutReport()
+    if not widget.Enabled then return end
+    local width = math.floor(scroll.AbsoluteSize.X) - 2 * padding - scroll.ScrollBarThickness
+    if width &lt;= 0 then return end
+    local bounds = TextService:GetTextSize(report.Text, report.TextSize, report.Font, Vector2.new(width, 1e6))
+    local height = math.ceil(bounds.Y) + report.TextSize
+    report.Size = UDim2.fromOffset(width, height)
+    scroll.CanvasSize = UDim2.fromOffset(0, height + 2 * padding)
+end
+
 local projectServices = {"Workspace", "ReplicatedStorage", "ReplicatedFirst", "ServerScriptService",
     "ServerStorage", "StarterGui", "StarterPack", "StarterPlayer", "Lighting", "SoundService"}
 local busy, lastReport, unloading = false, nil, false
@@ -121,7 +133,13 @@ end
 
 local connections = {}
 connections[#connections + 1] = toggle.Click:Connect(function() widget.Enabled = not widget.Enabled end)
-connections[#connections + 1] = widget:GetPropertyChangedSignal("Enabled"):Connect(function() toggle:SetActive(widget.Enabled) end)
+connections[#connections + 1] = widget:GetPropertyChangedSignal("Enabled"):Connect(function()
+    toggle:SetActive(widget.Enabled)
+    layoutReport()
+end)
+connections[#connections + 1] = scroll:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutReport)
+connections[#connections + 1] = report:GetPropertyChangedSignal("Text"):Connect(layoutReport)
+layoutReport()
 connections[#connections + 1] = allButton.Activated:Connect(function() runScan(false) end)
 connections[#connections + 1] = selectionButton.Activated:Connect(function() runScan(true) end)
 connections[#connections + 1] = printButton.Activated:Connect(function()
