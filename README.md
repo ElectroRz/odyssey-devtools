@@ -2,7 +2,7 @@
 
 **Roblox engineering workflows, independent Luau modules and a read-only Studio audit plugin.**
 
-Odyssey DevTools v0.5.0 includes three components. Choose the one that fits your task. Each works independently.
+Odyssey DevTools includes three independent components. Version 0.5.1 fixes report scrolling and resizing in the Studio plugin. [Studio results and limitations](docs/STUDIO_TEST.md) cover the tested Windows build.
 
 | Component | What you get | Start here |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Odyssey DevTools v0.5.0 includes three components. Choose the one that fits your
 
 ## Quick start
 
-Download the [v0.5.0](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.5.0). Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
+Download the [stable v0.5.1 archive](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.5.1). Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
 
 ```powershell
 $project = "C:\Projects\MyGame"
@@ -29,7 +29,7 @@ Omit `-Skill` to select the whole library. Start a new agent session in the dest
 
 1. **Investigate frame drops.** Ask your agent to use roblox-performance to compare a fixed traversal and combat route before and after reducing decorative layers. Start with the [measurement worksheet](.agents/skills/roblox-performance/references/diagnosis.md) and report unavailable device data.
 2. **Diagnose a late enemy reaction.** Run `lune run examples/advanced.luau` for a deterministic scheduling and visibility example. Use the [perception timeline](.agents/skills/roblox-enemy-ai/references/perception.md) to distinguish late sampling from blocked sight and slow movement.
-3. **Review a Studio scene.** In a blank test place, scan a selection, inspect the reported paths and repeat after a manual change. Follow the [smoke test](docs/STUDIO_TEST.md). Live Studio verification remains pending.
+3. **Review a Studio scene.** In a blank test place, scan a selection, inspect the reported paths and repeat after a manual change. Follow the [smoke test](docs/STUDIO_TEST.md).
 
 See the [engineering priorities](docs/ENGINEERING.md), [synthetic compatibility fixtures](tests/fixtures/README.md) and [benchmark protocol](benchmarks/). No performance gain or device certification is claimed.
 
@@ -50,7 +50,8 @@ All findings are review hints, not automatically confirmed bugs. The plugin does
 3. Copy `OdysseyDevTools.rbxmx` into that folder, then restart Studio.
 4. In the **Plugins** tab, locate the **Odyssey DevTools** toolbar and click **DevTools**.
 5. Click **Scan project**. Alternatively, select a model in Explorer and click **Scan selection**.
-6. Click **Print** to send the current report to the Studio Output window.
+6. Scroll over the report to reach **INSTANCE CLASSES** and the footer. Resize the panel to rewrap long lines. Each completed scan starts at the top.
+7. Click **Print** to copy the report from Studio Output. Review object paths before sharing.
 
 Remove the local plugin by closing Studio, deleting its file from the local Plugins folder, and restarting Studio.
 
@@ -98,7 +99,7 @@ python scripts/build.py
 python tests/test_build.py
 ```
 
-Alternatively, use `texlua tests/test_audit.lua` if TeX Lua is available. The packaging test verifies deterministic XML and that every embedded script matches the repository source. Tests do not replace a live Studio integration test. The [manual checklist](docs/STUDIO_TEST.md) covers that remaining step.
+Alternatively, use `texlua tests/test_audit.lua` if TeX Lua is available. The packaging test verifies deterministic XML and that every embedded script matches the repository source. See the [manual checklist and live results](docs/STUDIO_TEST.md) for widget behavior.
 
 ## Audit semantics
 

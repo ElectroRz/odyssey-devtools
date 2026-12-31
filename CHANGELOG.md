@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — Studio Reliability & Usability
+
+- Fixed clipped audit reports by measuring wrapped text at the available width and reserving space for the scrollbar. Use Print to copy text from Output.
+- Verified project and selection scrolling, resizing, reopening and printed class counts in [Studio on Windows](docs/STUDIO_TEST.md). The asset type warning also occurred without Odyssey installed. Its source remains unresolved.
+- Rebuilt the local plugin package. Audit rules, module APIs, all eight modules and all 35 skills remain unchanged.
+
 ## 0.5.0 — Advanced Game Engineering
 
 - Added streaming, multi-place and checkpoint workflows and expanded eight existing skills. All earlier skill names and module APIs remain available.
