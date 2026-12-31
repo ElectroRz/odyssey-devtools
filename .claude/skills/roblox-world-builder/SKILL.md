@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Give landmarks stable IDs. Drive art placement and navigation markers from one plan. Measure walks in minutes on the final built route, including waits and streamed transitions. Compare endpoints against the plan and record actual travel separately from distance divided by speed.
 
+For streamed worlds use roblox-streaming to check residency separately from authored collision. Walk the same skyline route with high and low detail. Preserve landmark silhouettes and playable boundaries before reducing distant geometry.
+
 ## Pitfalls
 
 Avoid giant persistent models or infinite waits for distant descendants. Never use a client-visible barrier as the sole progression check.

@@ -13,6 +13,8 @@ Read and follow the project instructions that apply to the files and environment
 2. Specify patrol, pursue, attack, recover and return transitions. Recheck target validity and line of sight before windup. Cancel stale path results with a request generation when the target changes.
 3. Measure movement progress over a bounded interval. On obstruction retry with backoff and a capped path budget. Fall back to a reachable home node. Stagger updates across enemies. Use [navigation probes](references/probes.md) for diagnosis.
 
+For late detection or group behavior use the [perception timeline](references/perception.md). Measure the first failing stage before changing range or reaction time.
+
 ## Pitfalls
 
 Avoid recomputing every path every frame, switching on tiny score differences or damaging through walls from an old callback.

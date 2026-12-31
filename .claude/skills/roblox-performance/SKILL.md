@@ -17,6 +17,8 @@ Tag every trace with build, device, graphics setting, route, load and capture in
 
 Set frame-time, memory and simultaneous-effect budgets per device tier. Capture low-frame-rate trails at fixed movement speed and compare continuity and cost against the same route without trails.
 
+Use the [diagnostic worksheet](references/diagnosis.md) for controlled before/after trials, bottleneck isolation and adaptive quality gates. Distinguish client rendering from server simulation and report missing evidence.
+
 ## Pitfalls
 
 Avoid optimizing from instance counts alone. Do not move authoritative physics to clients solely to improve a timing or compare different graphics settings.

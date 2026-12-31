@@ -130,7 +130,8 @@ try {
     $verified = & $installer -Project $work -Verify
     Assert-Install ($verified -like "PASS $(2 * $expected) files match*") 'verify both clients'
     $selected = & $installer -Project $work -Agent Claude -Skill roblox-enemy-ai -Verify
-    Assert-Install ($selected -like "PASS 2 files match*") 'verify selected skill with reference'
+    $selectionCount = $library.'roblox-enemy-ai'.Count
+    Assert-Install ($selected -like "PASS $selectionCount files match*") 'verify selected skill with reference'
     Assert-Install (!(Compare-Object $beforeVerify @(Get-InstallSnapshot))) 'verify leaves files and timestamps unchanged'
     $guide = "$work/.claude/skills/roblox-enemy-ai/references/probes.md"
     $savedGuide = Join-Path $work 'held-guide.md'

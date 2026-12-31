@@ -17,6 +17,8 @@ Persist a pending reward with a stable operation ID. Apply the grant and mark it
 
 For compatible schema extensions, patch owned fields and preserve unknown nested keys. Round-trip both published → candidate → published and candidate → published → candidate saves. If an older writer rebuilds the record destructively, gate new writes or drain that writer before rollout.
 
+For lease replacement, ambiguous writes and shutdown use the [recovery matrix](references/recovery.md). Distinguish single-record conditional updates from eventual reconciliation between keys.
+
 ## Pitfalls
 
 Never replace an unreadable profile with defaults or perform grants inside a retried callback. Use a separate test universe for integration checks.

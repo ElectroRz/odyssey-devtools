@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 Derive payload ceilings from the largest documented legitimate operation, including batching overhead. Test the maximum and one unit above. Whitelist mutable fields and reject attempts to supply reserved item provenance, ownership or grant metadata.
 
+For party rewards verify the server roster, role, run generation and participation window. Exclude spectators and inactive accounts under a disclosed policy. Count support, objectives and assist actions where applicable. Never equate a heartbeat or client movement report with contribution. Revalidate membership after yields and bound both request bursts and action cooldowns.
+
 ## Pitfalls
 
 Never accept a client balance, timestamp or claimed user ID as authority. Client cooldowns only provide feedback. Keep secrets out of replicated modules.
