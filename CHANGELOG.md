@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.1 — Studio Reliability & Usability (candidate)
+## 0.5.1 — Studio Reliability & Usability
 
 - Fixed clipped audit reports by measuring wrapped text at the available width and reserving space for the scrollbar. Use Print to copy text from Output.
 - Verified project and selection scrolling, resizing, reopening and printed class counts in [Studio on Windows](docs/STUDIO_TEST.md). The asset type warning also occurred without Odyssey installed. Its source remains unresolved.

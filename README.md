@@ -2,7 +2,7 @@
 
 **Roblox engineering workflows, independent Luau modules and a read-only Studio audit plugin.**
 
-Odyssey DevTools includes three independent components. The v0.5.1 candidate fixes report scrolling and resizing in the Studio plugin. [Studio results and limitations](docs/STUDIO_TEST.md) cover the tested Windows build.
+Odyssey DevTools includes three independent components. Version 0.5.1 fixes report scrolling and resizing in the Studio plugin. [Studio results and limitations](docs/STUDIO_TEST.md) cover the tested Windows build.
 
 | Component | What you get | Start here |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Odyssey DevTools includes three independent components. The v0.5.1 candidate fix
 
 ## Quick start
 
-Download the [stable v0.5.0 archive](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.5.0). Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
+Download the [stable v0.5.1 archive](https://github.com/ElectroRz/odyssey-devtools/releases/tag/v0.5.1). Extract the archive and open Windows PowerShell 5.1 or PowerShell 7 in its root. Replace the example path with an existing project. These commands install only the performance skill for both clients.
 
 ```powershell
 $project = "C:\Projects\MyGame"

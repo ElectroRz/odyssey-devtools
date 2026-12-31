@@ -1,6 +1,6 @@
 # Studio smoke test
 
-## Live results — v0.5.1 candidate
+## Live results — v0.5.1
 
 The v0.5.0 review identified a clipped report. On 2026-12-31 the focused widget retest passed in Roblox Studio 0.751.0.7511608 on Windows, in Edit mode on an unsaved Baseplate. [Sanitized evidence](evidence/studio-0.5.1.md) includes the package hash, visible report content and control run.
 
