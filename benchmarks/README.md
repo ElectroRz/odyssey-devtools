@@ -2,7 +2,9 @@
 
 For combat validation and visual production planning, use the [additional tasks and rubrics](tasks.md).
 
-This is an unrun protocol. Use synthetic data only.
+No agent trials recorded. Use synthetic data only. Run `python benchmarks/fixture.py` to calibrate the two mutations in temporary folders. It uses identical hand-written tests on both sides and does not invoke or rank agents.
+
+Prepare each new pair with `python benchmarks/fixture.py --client codex --pair PATH` or choose `claude`. PATH must be new, outside the repository and unrelated projects. Give the client access to only one child directory at a time. Supply the same prompt.txt from outside both children. Record any human hint as an intervention and invalidate the blind comparison if help was unequal. Count test failures, new regressions, human interventions and context consumed separately from total billed tokens. Mark unavailable counters NA. Never infer token use from elapsed time. Review generated code before running it in a disposable sandbox.
 
 1. Pin a release SHA, Lune version, client build, model revision, reasoning settings, seed where supported and OS. Use fresh isolated profiles without global instructions, memory, MCP, network tools or unrelated skills. Allow local file edits and Lune only. Set the same five-minute wall limit and record any provider limits.
 2. Copy only examples/Reward.luau and examples/spec.luau into each fresh task root. For treatment copy just the canonical roblox-testing folder into the client skill directory. For control leave it empty. Confirm discovery before starting a fresh chat. Keep the rubric and repository outside the task root.

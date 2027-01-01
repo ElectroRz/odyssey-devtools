@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 For networked attacks align playback to the server-confirmed start and contact times. When confirmation arrives late, seek or skip stale cosmetic cues according to the remaining window. Invalidate pending markers on server cancellation.
 
+For a skippable shot, capture the current camera identity, transform, focus, mode and field of view before taking ownership. Test framing in the actual execution context. Editor focus can override a transform. Restore the owned state synchronously on skip before removing the subject. Stop updating if ownership changes. Compare all saved fields after a delayed tick and verify that a newer shot survives old cleanup.
+
 ## Pitfalls
 
 Never grant damage from a client marker. Avoid loading tracks on every input or leaving continuous emitters enabled. Provide a reduced-motion path for camera movement.

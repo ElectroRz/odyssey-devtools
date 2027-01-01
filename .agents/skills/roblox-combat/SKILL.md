@@ -17,6 +17,8 @@ For cooperative bosses define the roster snapshot, scaling curve, contribution c
 
 For bosses reserve telegraph windows across attackers. On phase change cancel obsolete casts and clear their warnings before rescheduling. If repeated control can permanently interrupt attacks, define a visible resistance window or diminishing durations. Replay simultaneous interrupts, party size changes and reduced-effects mode. Check that every damaging tick follows a readable cue and a viable response.
 
+Write a damage policy per ability. Choose one deadline per victim, one per victim and source, or no immunity. Keep replay protection separate. For a single pulse consume each (encounter, victim, source, cast, pulse) once, even on a block. Reject mismatched duplicate payloads. Sort simultaneous hits by a documented server priority and stable IDs before applying them. Replay with reversed arrival order, exact expiry, death and a new encounter. Compare ordered reasons as well as final health. Expire deduplication records only after stale casts become invalid.
+
 ## Pitfalls
 
 Never accept client damage, hit lists or animation markers as proof of contact. Recheck living targets and interrupts after delays. Bound automatic targeting frequency.

@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 For late detection or group behavior use the [perception timeline](references/perception.md). Measure the first failing stage before changing range or reaction time.
 
+Compare synchronized and staggered schedules over whole cadence cycles with the same spawn list. Log peak decisions per tick, maximum time since each actor was serviced, probe counts and chosen IDs. Exercise moving targets separately because resampling can change outcomes. Stop increasing crowd size on a missed service deadline. Measure movement and path queues separately from decision logic.
+
 ## Pitfalls
 
 Avoid recomputing every path every frame, switching on tiny score differences or damaging through walls from an old callback.

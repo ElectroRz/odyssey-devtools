@@ -19,6 +19,8 @@ Set frame-time, memory and simultaneous-effect budgets per device tier. Capture 
 
 Use the [diagnostic worksheet](references/diagnosis.md) for controlled before/after trials, bottleneck isolation and adaptive quality gates. Distinguish client rendering from server simulation and report missing evidence.
 
+Before scaling a crowd, set per-stage stop conditions for tail latency, worst sample and gameplay parity. Include an empty control, fixed camera, warm-up, equal intervals and alternating order where possible. Keep raw trials, including the one that trips a limit. Report median cost and tails separately. A decision-loop timer, a Heartbeat interval and a rendered frame duration answer different questions. Never extrapolate from proxy parts to networked characters.
+
 ## Pitfalls
 
 Avoid optimizing from instance counts alone. Do not move authoritative physics to clients solely to improve a timing or compare different graphics settings.

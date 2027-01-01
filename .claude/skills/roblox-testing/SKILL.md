@@ -17,6 +17,8 @@ Check undeclared identifiers and missing imports with the project analyzer. Load
 
 Compare discovered suite paths with the expected list. Exercise both branches of each new gate through the public entry point and inspect actual writes. Temporarily invert a condition in a disposable fixture and require the relevant regression to fail before restoring it.
 
+For bot QA, replay identical hazard schedules with rush, guard and retreat policies. Log the seed or schedule, actions, hits, end reason and remaining resources per policy. Verify invariants across strategies and deliberately break one defense in a disposable copy. Require a test that used that defense to fail. Reserve unseen encounters and human playtests for tuning. Never fit difficulty to one scripted win rate.
+
 ## Pitfalls
 
 Do not interpret a mocked service as platform coverage. Avoid arbitrary sleeps, production data and tests that pass when no cases run.

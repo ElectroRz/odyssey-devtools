@@ -15,6 +15,8 @@ Read and follow the project instructions that apply to the files and environment
 
 For an evolution chain overlay adjacent silhouettes at equal projected size. Preserve a family landmark and change a readable mass per stage. Review the lineup at the LOD used for distant characters.
 
+For a refinement pass, pair the baseline and revision at identical framing and pose. Mark the active hand without relying on hue alone. Check the anticipation and contact frames separately for hidden landmarks, floating accessories and feet below the floor. Label primitive studies separately from rigged assets and retain the rejected view with its reason.
+
 ## Pitfalls
 
 Do not copy a recognizable character, hide a combat tell behind hair or spend the entire scene budget on a single hero preview. Keep hit geometry independent of cosmetic size.
