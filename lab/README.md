@@ -1,5 +1,7 @@
 # Creative Intelligence Lab · proposta para 0.6.0
 
+**Rodada posterior** — Consulte a [certificação em Play e a decisão de publicação](play/README.md). Os dados abaixo descrevem a rodada inicial em Edit.
+
 Pesquisa local de 1º de janeiro de 2027. Base técnica v0.5.1, commit dc94ebe04bcebddbf0c3603e3d9da5211671cd06. A branch partiu de 5e88cd1 para preservar o README bilíngue. A única diferença anterior ao laboratório era esse README. A versão numérica do manifesto identifica o trabalho em desenvolvimento. Nenhum pacote foi publicado.
 
 **Decisão** — Manter as 35 skills e os oito módulos. Levar para revisão as nove melhorias de orientação e o empacotamento. Manter os protótipos fora do runtime distribuído. Uma escolha de design como invulnerabilidade global não deve virar uma regra implícita para todos os jogos.

@@ -35,12 +35,15 @@ def session(root, action):
                 "done": "combat", "next": "modal"}
     evidence = root / "combat.txt"
     if action == "save":
-        evidence.write_text(execute(root, "combat"), encoding="utf8")
+        with evidence.open("x", encoding="utf8") as out:
+            out.write(execute(root, "combat"))
     contract["evidence"] = sha256(evidence.read_bytes()).hexdigest()
     if action == "save":
-        record.write_text(json.dumps(contract, sort_keys=True), encoding="utf8")
+        with record.open("x", encoding="utf8") as out:
+            out.write(json.dumps(contract, sort_keys=True))
     else:
-        if json.loads(record.read_bytes()) != contract:
+        # Compare the exact canonical form, rejecting duplicate keys and malformed data.
+        if record.read_bytes() != json.dumps(contract, sort_keys=True).encode():
             raise ValueError("Stale or altered contract")
         execute(root, "modal")  # Never execute command text supplied in a record.
 
@@ -55,7 +58,13 @@ def handoff(root):
             assert not proc.returncode, proc.stderr
             print(proc.stdout, end="")
 
+    before_sources = fingerprint(root)
     child("save")
+    checkpoint = root / "checkpoint.json"
+    saved = checkpoint.read_bytes()
+    checkpoint.write_bytes(saved[:20])
+    child("resume", reject=True)
+    checkpoint.write_bytes(saved)
     for name in ("lab/modal.luau", "combat.txt", "checkpoint.json"):
         p = root / name
         before = p.read_bytes()
@@ -66,6 +75,7 @@ def handoff(root):
         child("resume", reject=True)
         p.write_bytes(before)
     child("resume")
+    assert before_sources == fingerprint(root) and checkpoint.read_bytes() == saved
     print("LAB-06 resumed in new process, rejected source drift, changed evidence and unsafe next task")
 
 
