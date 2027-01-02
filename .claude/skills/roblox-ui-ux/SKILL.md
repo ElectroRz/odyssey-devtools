@@ -17,6 +17,8 @@ Keep the full-screen dimmer behind the dialog and block input to the underlying 
 
 For catalog screens enumerate every supported entry against its rendered card and action. Capture empty, locked, owned, unavailable, loading and error states with long names. Check counts and scroll access after filtering and reopening.
 
+Test level-up before, during and after a terminal result. Decide which owns focus and persist each pending choice once by server ID. After the result closes, present unacknowledged choices in order. Reject callbacks from previous modal generations, including double confirmation. Assert one input owner at most, no missing choices and a return to the correct HUD or lobby after the last dismissal.
+
 ## Pitfalls
 
 Avoid mouse-only hover instructions, hard-coded desktop offsets and unbounded TextScaled. Do not show a successful purchase before server confirmation.

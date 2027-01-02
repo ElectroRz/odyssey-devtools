@@ -1,5 +1,14 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
+  "channel": "dev",
+  "distribution": {
+    "modules": [
+      "DistanceBudget", "LootRoller", "PerceptionController", "PerformanceBudget",
+      "RateLimiter", "ResourceCleaner", "StateMachine", "TargetSelector"
+    ],
+    "examples": ["advanced", "foundations"],
+    "plugin": "dist/OdysseyDevTools.rbxmx"
+  },
   "skills": {
     "roblox-analytics": [
       "SKILL.md"
@@ -26,6 +35,7 @@
     ],
     "roblox-checkpoint-workflow": [
       "SKILL.md",
+      "references/learning.md",
       "references/templates.md"
     ],
     "roblox-combat": [

@@ -17,6 +17,8 @@ Set a shared per-client cap across all casters and effect pools. Budget both act
 
 On each target tier test trails at reduced frame cadence, abrupt turns and teleports. Inspect gaps and long connecting streaks. Clear history across discontinuities and retest the fallback against that device's budget.
 
+Pair a full impact shot with a fixed-camera, reduced cue on the same timeline. Freeze anticipation, contact and decay. Mark whether the striking hand, warning boundary and target remain distinct at each phase. If an orbit overlaps the hand, move decoration outward or shorten its life, then repeat without changing damage timing.
+
 ## Pitfalls
 
 Never let effects determine damage or obscure targeting. Disabling emission leaves live particles behind. Avoid delayed cleanup that can destroy a reassigned object.
