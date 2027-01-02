@@ -23,12 +23,23 @@ jobs:
           echo "319d7ffaca3a0c18ce3bea918f05a9c4d92baec66b9dde4b497d528bdead6b7e  $RUNNER_TEMP/lune.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/lune.zip" -d "$RUNNER_TEMP/lune-bin"
           chmod +x "$RUNNER_TEMP/lune-bin/lune"
+          echo "$RUNNER_TEMP/lune-bin" >> "$GITHUB_PATH"
           for suite in tests/*.luau examples/{combat,spec,foundations,advanced}.luau; do
             "$RUNNER_TEMP/lune-bin/lune" run "$suite"
           done
       - name: Test isolated installs
         shell: pwsh
         run: ./tests/install.ps1
+      - name: Certify five local archives on Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v pwsh
+          lune --version
+          python3 tests/test_packages.py
+          python3 scripts/package.py "$RUNNER_TEMP/odyssey-dist"
+          cd "$RUNNER_TEMP/odyssey-dist"
+          sha256sum --check SHA256SUMS
       - name: Install Lua
         run: sudo apt-get update && sudo apt-get install -y lua5.4
       - name: Run audit tests

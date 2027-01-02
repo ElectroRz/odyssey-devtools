@@ -24,6 +24,8 @@ For repeated causes propose a single change to the owning skill. Specify a regre
 
 ## Voluntary public draft
 
+Require two distinct decisions. First a human reviews the sanitized draft, attachments and target repository. Then the developer explicitly authorizes sending that exact revision to that destination. Record the scope and expiry locally if permitted. Review alone, silence, a prior upload or permission to install never grants permission to share. On withdrawal, ambiguity or any change, stop before transmission and request a new decision. Keep both records private.
+
 Prepare a new document from an empty template. Include only a general symptom, affected public version, independently written synthetic fixture, expected and observed outcome, proposed regression, skill name and remaining uncertainty. Exclude local IDs, paths, names, proprietary logic, logs, screenshots and links to private evidence. Inspect the final diff for indirect identification. Withhold security-sensitive findings for the project's private reporting channel.
 
 Show the exact draft and destination to the developer. Only an explicit approval of that content and destination permits submission as a GitHub issue or branch proposal. Reconfirm if either changes. No telemetry, background uploads, standing consent or automatic PRs.

@@ -4,6 +4,8 @@
 
 ## English
 
+**Choose one archive.** Full contains all three components. Claude and Codex install skills only for the named client. Luau contains modules and examples. Studio contains the plugin. Extract outside an existing project and keep hidden folders. For development archives check the component and version in PACKAGE.json. The numeric version printed by the installer alone does not identify a stable release.
+
 Pick one job. Skills guide Claude Code or Codex. Modules provide independent Luau rules. The Studio plugin inspects a place without editing it. No AI client is needed for the last two options.
 
 **Stable source.** Download the source ZIP from the official release and extract it into a new folder. For the plugin alone download OdysseyDevTools.rbxmx. The five split archives described below are local development builds only. For those, compare the ZIP against a trusted SHA256SUMS before extraction. PACKAGE.json lists included files. A checksum from the same untrusted source cannot prove origin.
@@ -17,6 +19,8 @@ Pick one job. Skills guide Claude Code or Codex. Modules provide independent Lua
 **Studio.** Open Plugins Folder in Studio, close Studio and copy the downloaded file or dist/OdysseyDevTools.rbxmx there. Restart with an empty place. Put two anchored Parts named Twin under one Model in Workspace. Select the Model and click Plugins → DevTools → Scan selection. Look for one duplicate sibling group. Print sends the report to Output. Findings need review. No FPS or memory measurements are taken.
 
 ## Português brasileiro
+
+**Escolha um pacote.** Full reúne os três componentes. Claude e Codex instalam skills apenas no cliente indicado. Luau inclui os módulos e exemplos. Studio contém o plugin. Extraia fora de projetos existentes e preserve pastas ocultas. Nos arquivos de desenvolvimento, confira o componente e a versão em PACKAGE.json. O número exibido pelo instalador sozinho não identifica uma release estável.
 
 Escolha uma tarefa. As skills orientam Claude Code ou Codex. Os módulos oferecem regras Luau independentes. O plugin inspeciona um projeto no Studio sem editá-lo. Os dois últimos funcionam sem cliente de IA.
 

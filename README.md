@@ -8,6 +8,8 @@
 
 ## English
 
+[Release scope and experimental boundaries (pt-BR)](docs/READINESS.md) · [Bilingual installation guide](docs/START.md)
+
 **Local research branch · 0.6.0-dev** · [Quick start](docs/START.md#english) · [Assisted installation prompt](docs/ASSISTED_INSTALL.md) · [Lab evidence (pt-BR)](lab/README.md). The published release remains v0.5.1.
 
 Odyssey DevTools helps Roblox developers plan features with an AI coding assistant, reuse small pieces of game logic and inspect a place in Studio. Each component works independently. Start with the task you have today.
@@ -220,6 +222,8 @@ The [engineering priorities](docs/ENGINEERING.md) call for concrete use cases be
 [Back to English](#english) · [Português brasileiro](#português-brasileiro)
 
 ## Português brasileiro
+
+[Matriz de prontidão e limites experimentais](docs/READINESS.md) · [Guia de instalação bilíngue](docs/START.md)
 
 **Pesquisa local · 0.6.0-dev** · [Início rápido](docs/START.md#português-brasileiro) · [Prompt de instalação assistida](docs/ASSISTED_INSTALL.md) · [Laboratório e evidências](lab/README.md). A versão publicada continua sendo a v0.5.1.
 
